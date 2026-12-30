@@ -1,0 +1,118 @@
+/* Private collection: the header belongs to the first viewport. */
+.private-work{--mast:94px}
+.private-work header{height:var(--mast);color:#000}
+.private-work #model{min-height:calc(100vh - var(--mast));min-height:calc(100dvh - var(--mast))}
+.private-work #model .artstage{height:calc(100vh - var(--mast));height:calc(100dvh - var(--mast))}
+.private-work #work{display:grid;grid-template-columns:minmax(0,48fr) minmax(0,46fr);gap:5%;align-items:start}
+.private-work #work .plates{width:100%;margin:0;min-width:0}
+.private-work #work .essay{min-width:0}
+.private-work #viewer form span{line-height:1.2;font-size:clamp(12px,1.3vw,16px);min-width:0}
+.private-work #viewer form button{white-space:nowrap;margin-left:12px}
+.private-work #viewer[open]{height:100vh;height:100dvh;grid-template-rows:auto minmax(0,1fr) auto;padding:10px 4vw}
+.private-work #viewer form,.private-work #viewer>div{min-height:48px}
+@media(max-width:699px){
+ .private-work #work{grid-template-columns:100%;gap:30px;padding:44px 5.3vw 0}
+ .private-work #viewer form span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+}
+@media(max-width:1024px),(any-pointer:coarse),(hover:none),(max-height:540px){
+ :root{--side:5.3vw}
+ .private-work{--mast:clamp(62px,8svh,86px)}
+ header,footer,#model{padding-inline:max(var(--side),env(safe-area-inset-left,0px)) max(var(--side),env(safe-area-inset-right,0px))}
+ header nav{gap:clamp(10px,3vw,30px)}
+ .opening{height:100vh;height:100dvh}
+ .opening .sequence .dot{width:clamp(34px,9vw,44px);height:44px}
+ #model{
+  --controls-bottom:max(10px,env(safe-area-inset-bottom,0px));
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);
+  height:calc(100vh - var(--mast,0px));height:calc(100dvh - var(--mast,0px));
+  min-height:0;padding-block:0
+ }
+ /* The opening carousel already contains the header. */
+ html:not(.private-work) #model{height:100vh;height:100dvh}
+ .private-work #model{min-height:0}
+ #model .intro{padding:clamp(16px,3svh,40px) 0 0;min-width:0}
+ .private-work #model .intro{padding-top:6px}
+ #model .intro h1{font-size:clamp(25.76px,min(7.36vw,5.06svh),55.2px);text-wrap:balance;overflow-wrap:anywhere;line-height:1.12}
+ #model .intro .meta{font-size:clamp(13px,2svh,18px);line-height:1.42;margin-top:8px}
+ #model .down{display:none}
+ #model .artstage,.private-work #model .artstage{height:100%;min-height:0;min-width:0;align-self:stretch}
+ #model #work3d,#model .still{display:block;width:100%;height:calc(100% - 48px - var(--controls-bottom));margin:0}
+ #model .ready .still{display:none}
+ #model .artstage:not(.ready) #work3d{visibility:hidden}
+ #model .actions{inset:auto 0 var(--controls-bottom);min-height:44px;gap:clamp(8px,2vw,20px);font-size:clamp(12px,1.7vw,15px)}
+ #model .actions button{min-width:44px;min-height:44px;white-space:nowrap}
+ #model .actions button+button,#model .actions #viewAR{margin:0}
+ #model .actions span{min-width:0;line-height:1.25}
+ #model .actions #flip{margin-left:auto}
+ #work .essay{width:100%;min-width:0;overflow-wrap:anywhere}
+ footer{height:auto;flex-wrap:wrap;gap:14px 20px;padding-block:28px max(28px,env(safe-area-inset-bottom,0px))}
+ footer .logo{width:100%}
+}
+@media(max-width:460px){
+ .private-work{--mast:92px}
+ .private-work header{padding-block:10px;gap:0}
+ .private-work header nav{width:100%;font-size:13px}
+}
+@media(orientation:landscape) and (max-width:1024px),(orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (hover:none),(orientation:landscape) and (max-height:540px){
+ #model{grid-template-columns:minmax(0,39fr) minmax(0,61fr);grid-template-rows:minmax(0,1fr)}
+ #model .intro,.private-work #model .intro{padding:0 12px 44px 0}
+ #model .intro h1{font-size:clamp(17.48px,min(3.77vw,6.72svh),55.2px)}
+ #model .down{display:flex;bottom:var(--controls-bottom);min-height:44px}
+ .private-work #model .intro h1{font-size:clamp(15.64px,min(2.94vw,5.15svh),46px)}
+}
+@media(orientation:landscape) and (max-height:540px){
+ .private-work{--mast:48px}
+ header,.private-work header{height:48px;padding-block:0;flex-wrap:nowrap}
+ header .logo{font-size:16px;white-space:nowrap}
+ header nav{width:auto;font-size:12px}
+ #model .intro .meta{font-size:12px;margin-top:5px}
+ #model .actions{gap:8px;font-size:12px}
+ #model .intro,.private-work #model .intro{padding-bottom:0}
+ #model .down{display:none}
+ #model{--controls-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+ .opening .sequence{bottom:max(8px,env(safe-area-inset-bottom,0px))}
+ .opening .to-model{bottom:max(8px,env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:374px),(orientation:landscape) and (max-width:620px){
+ #model .actions:has(button+button) span{font-size:0}
+ #model .actions:has(button+button) span:before{content:'↔';font-size:17px}
+}
+
+header#top{mix-blend-mode:normal}
+header#top,header#top a,header#top nav,header#top .logo b{color:#000!important}
+
+#model .actions a#viewAR{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin:0;padding:0}
+#model .actions a#viewAR img{display:block;position:static;width:25px;height:25px;filter:invert(var(--dim,0))}
+
+#model .intro:has(.grow-title){container-type:inline-size}
+#model .intro h1.grow-title{white-space:nowrap;letter-spacing:-.05em}
+@supports (font-size:1cqi){
+ #model .intro h1.grow-title{font-size:min(10.8cqi,clamp(29.44px,3.66vw,75.44px))}
+ @media(max-width:1024px),(any-pointer:coarse),(hover:none),(max-height:540px){
+  #model .intro h1.grow-title{font-size:min(10.8cqi,clamp(25.76px,min(7.36vw,5.06svh),55.2px))}
+ }
+ @media(orientation:landscape) and (max-width:1024px),(orientation:landscape) and (any-pointer:coarse),(orientation:landscape) and (hover:none),(orientation:landscape) and (max-height:540px){
+  #model .intro h1.grow-title{font-size:min(10.8cqi,clamp(17.48px,min(3.77vw,6.72svh),55.2px))}
+ }
+}
+
+/* Keep optional controls, Reset and AR on the same baseline. */
+#model .actions,
+#model .actions > div{
+ display:flex;
+ flex-flow:row nowrap;
+ align-items:center;
+}
+#model .actions > div{gap:inherit;flex:none}
+#model .actions button{
+ flex:none;
+ min-height:44px;
+ white-space:nowrap;
+ margin-inline:0;
+}
+#model .actions button + button{margin-left:0}
+#model .actions > span{white-space:nowrap;min-width:0}
+@media(max-width:440px),(orientation:landscape) and (max-width:760px){
+ #model .actions:has(button + button) > span{font-size:0}
+ #model .actions:has(button + button) > span::before{content:'↔';font-size:17px}
+}

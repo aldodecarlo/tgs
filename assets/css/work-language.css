@@ -1,0 +1,30 @@
+
+.tgs-language{display:flex;align-items:center;gap:22px;margin:0 0 18px;font:400 14px/1.4 Poppins,"Helvetica Neue",Arial,sans-serif}
+.tgs-language button{border:0;background:transparent;color:#62625e;font:inherit;cursor:pointer;padding:12px 0;position:relative}
+.tgs-language button[aria-pressed=true]{color:#1e1e1c}
+.tgs-language button:after{content:"";position:absolute;bottom:6px;left:0;right:0;height:2px;background:#f44b96;transform:scaleX(0);transition:transform .28s}
+.tgs-language button[aria-pressed=true]:after{transform:scaleX(1)}
+.tgs-language button:focus-visible{outline:2px solid #252525;outline-offset:3px}
+.tgs-copy{display:grid;position:relative;isolation:isolate}
+.tgs-copy>div{grid-area:1/1;min-width:0;overflow-wrap:anywhere}
+.tgs-copy>div[aria-hidden=true]{visibility:hidden}
+/* Standard artwork description size, shared by both languages. */
+#description.tgs-copy p{font-size:clamp(15px,1.17vw,22.5px)}
+.tgs-copy p{margin:0 0 1.15em}
+.tgs-copy p:last-child{margin-bottom:0}
+.tgs-copy:after{content:"";position:absolute;inset:0 auto 0 0;width:1px;background:#f44b96;pointer-events:none;opacity:0}
+@media(prefers-reduced-motion:no-preference){
+.tgs-copy.reveal>div{visibility:visible;animation:ink-in .64s cubic-bezier(.49,0,.2,1) both}
+.tgs-copy.reveal>div[aria-hidden=true]{animation-name:ink-out;pointer-events:none}
+.tgs-copy.reveal:after{animation:ink-line .64s cubic-bezier(.49,0,.2,1) both}
+.tgs-copy.reverse.reveal>div{animation-name:ink-out;animation-direction:reverse;animation-timing-function:cubic-bezier(.8,0,.51,1)}
+.tgs-copy.reverse.reveal>div[aria-hidden=true]{animation-name:ink-in}
+.tgs-copy.reverse.reveal:after{animation-direction:reverse;animation-timing-function:cubic-bezier(.8,0,.51,1)}
+}
+@media(prefers-reduced-motion:reduce){.tgs-language button:after{transition:none}}
+@keyframes ink-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes ink-out{from{clip-path:inset(0)}to{clip-path:inset(0 0 0 100%)}}
+@keyframes ink-line{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:100%;opacity:0}}
+
+.work-share[hidden]{display:none!important}
+.work-share:not([hidden]){display:block;margin-top:18px;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}

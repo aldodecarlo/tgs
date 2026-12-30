@@ -1,0 +1,36 @@
+:root{--tgs-mast:94px;--nav-left:max(5.3vw,env(safe-area-inset-left,0px));--nav-right:max(5.3vw,env(safe-area-inset-right,0px))}
+html:root,html .private-work{--mast:var(--tgs-mast)}
+header#top,footer#contact{
+ box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;
+ font:400 14px/1.5 Poppins,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em;color:#1e1e1c
+}
+header#top{height:var(--tgs-mast);padding:0 var(--nav-right) 0 var(--nav-left);color:#000;flex-wrap:nowrap}
+header#top nav{display:flex;align-items:center;width:auto;gap:3vw;font-size:inherit}
+footer#contact{
+ margin-inline:var(--nav-left) var(--nav-right);padding:0 0 env(safe-area-inset-bottom,0px);
+ min-height:140px;border-top:1px solid #c8c8c3;flex-wrap:wrap;gap:0 2vw
+}
+footer#contact .logo{margin-right:auto;width:auto}
+:is(header#top,footer#contact) a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;white-space:nowrap;color:inherit;text-decoration:none}
+:is(header#top,footer#contact) .logo{font-size:clamp(18px,1.53vw,28px);font-weight:600;letter-spacing:-.054em;white-space:nowrap}
+header#top a.logo{display:block;line-height:44px}
+:is(header#top,footer#contact) .logo b{font-weight:400}
+header#top nav [aria-current],:is(header#top,footer#contact) a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media(max-width:1100px),(max-height:680px){:root{--tgs-mast:72px}}
+@media(max-width:800px){
+ header#top nav{font-size:12px;gap:clamp(8px,2.5vw,24px)}
+ footer#contact{font-size:13px;gap:0 16px;min-height:unset;padding-block:22px max(22px,env(safe-area-inset-bottom,0px))}
+ footer#contact .logo{width:100%;margin-bottom:6px}
+}
+@media(max-width:540px){
+ :root{--tgs-mast:98px}
+ header#top{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
+ header#top nav{width:100%;justify-content:space-between;font-size:14px}
+ :is(header#top,footer#contact) .logo{font-size:16px}
+ footer#contact a[href^="mailto:"]{width:100%}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:541px){
+ :root{--tgs-mast:52px}
+ header#top .logo{font-size:16px}
+ footer#contact{font-size:12px;gap:0 12px;padding-block:12px max(12px,env(safe-area-inset-bottom,0px))}
+}
