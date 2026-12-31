@@ -2,7 +2,7 @@
 .plates:active{cursor:grabbing}
 .opening .plates{position:relative;isolation:isolate}
 .opening .plates img{position:absolute;inset:0;will-change:transform}
-.opening .plates img:not(:first-child){transform:translateX(100%)}
+.opening .plates picture:not(:first-child) img{transform:translateX(100%)}
 #arOptions{width:min(90vw,410px);border:0;background:var(--paper);color:var(--ink);padding:28px}
 #arOptions::backdrop{background:#16151066}
 #arOptions h2{font-size:23px;margin:0 40px 18px 0}

@@ -17,3 +17,68 @@ input:focus, textarea:focus, select:focus, [contenteditable]:focus {
   caret-color: var(--tgs-fuchsia);
   box-shadow: none !important;
 }
+
+/* Use a monochrome arrow on every platform, including iOS. */
+svg.tgs-ne {
+  display:inline-block;
+  vertical-align:-.1em;
+  flex:none;
+  pointer-events:none;
+}
+picture.tgs-photo { display:contents }
+
+/* Anchor the Swift consent panel without changing Cookiebot's consent flow. */
+#CybotCookiebotDialog.CybotEdge {
+  inset:auto 0 0 0 !important;
+  margin:0 !important;
+  width:100% !important;
+  max-width:none !important;
+  height:auto !important;
+  max-height:85vh !important;
+  max-height:85dvh !important;
+  transform:none !important;
+  border-radius:0 !important;
+  padding-bottom:env(safe-area-inset-bottom,0px) !important;
+  border-top:2px solid var(--tgs-fuchsia) !important;
+  box-sizing:border-box !important;
+  overflow:auto !important;
+}
+#CybotCookiebotDialog #CybotCookiebotDialogContentWrapper {
+  max-width:1440px;
+  margin-inline:auto;
+  width:100%;
+}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper .CybotCookiebotDialogBodyButton {
+  border-color:var(--tgs-fuchsia) !important;
+  color:#191815 !important;
+  background-color:var(--tgs-fuchsia) !important;
+}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper .CybotCookiebotDialogBodyButton:hover {
+  background-color:#ff8dbd !important;
+}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyEdgeMoreDetailsLink,
+#CybotCookiebotDialog a:not(#CybotCookiebotDialogPoweredbyCybot),
+#CybotCookiebotDialog [role="tab"][aria-selected="true"] {
+  color:#191815 !important;
+  border-color:var(--tgs-fuchsia) !important;
+  text-decoration:underline !important;
+  text-decoration-color:var(--tgs-fuchsia) !important;
+}
+#CybotCookiebotDialog #CybotCookiebotDialogBodyEdgeMoreDetailsLink::after {
+  border-color:var(--tgs-fuchsia) !important;
+}
+#CybotCookiebotDialog input:checked:not(:disabled) + .CybotCookiebotDialogBodyLevelButtonSlider {
+  background-color:var(--tgs-fuchsia) !important;
+}
+#CybotCookiebotDialog :focus-visible {outline:2px solid #191815 !important}
+@media(min-width:960px) {
+  #CybotCookiebotDialog.CybotEdge #CybotCookiebotDialogBodyButtonsWrapper {
+    display:flex !important;
+    flex-flow:row wrap !important;
+    gap:12px;
+  }
+  #CybotCookiebotDialog #CybotCookiebotDialogBodyButtonsWrapper .CybotCookiebotDialogBodyButton {
+    flex:1 1 200px !important;
+    margin:0 !important;
+  }
+}

@@ -8,7 +8,7 @@ const opening=document.querySelector('.opening'),plates=opening.querySelector('.
 const photos=[...plates.querySelectorAll('img')],dots=[...opening.querySelectorAll('.dot')];
 const title=document.title.split(' — ')[0];
 if(photos.length===2){
- for(const photo of photos.slice()){const copy=photo.cloneNode(true);plates.append(copy);photos.push(copy)}
+ for(const photo of photos.slice()){const copy=photo.parentElement.cloneNode(true);plates.append(copy);photos.push(copy.querySelector('img'))}
 }
 let index=0,drag=null;
 const iphone=/iPhone/i.test(navigator.userAgent);
@@ -91,6 +91,8 @@ function prepare(i){
    photo.dataset.src=photo.getAttribute('src');
    photo.removeAttribute('src');
   },{once:true});
+  const source=photo.previousElementSibling;
+  if(source?.dataset.srcset)source.srcset=source.dataset.srcset;
   photo.src=photo.dataset.src;
   delete photo.dataset.src;
  }
@@ -167,4 +169,8 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>{
  });
 });
 show(0,false);
+// Small mobile slides can be fetched before the first swipe.
+if(matchMedia('(max-width: 1024px), (any-pointer: coarse)').matches){
+ photos.forEach((_,i)=>prepare(i));
+}
 })();

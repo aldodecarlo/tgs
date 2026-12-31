@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8"><script defer src="assets/js/analytics.js"></script>
+		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=9"></script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<script>
 // Start the visible row before layout, without loading Grid covers in Index.
 (()=>{
+ const mobile=matchMedia("(max-width: 1024px), (any-pointer: coarse)").matches;
  const compact=matchMedia('(max-width:539px),(any-pointer:coarse) and (max-height:469px)').matches;
  const firstRow=["assets/foto/thetop.jpg", "assets/foto/sandcastles.jpg", "assets/foto/whatiwanttobe.jpg", "assets/foto/paperfabric.jpg"];
  const columns=innerWidth>=1280?4:innerWidth>=992?3:2;
- const initial=compact||location.hash==='#index'?['assets/foto/13/1.jpg']:firstRow.slice(0,columns);
+ const initial=compact||location.hash==='#index'?[mobile?'assets/fast/preview-13.webp':'assets/foto/13/1.jpg']:firstRow.slice(0,columns);
  for(const href of initial){
   const link=document.createElement('link');
-  link.rel='preload';link.as='image';link.href=href;
+  link.rel='preload';link.as='image';link.href=mobile?href.replace('foto/','fast/').replace('.jpg','.webp'):href;
   document.head.append(link);
  }
 })();
@@ -290,7 +291,7 @@
   ]
 }</script>
 
-<link rel="stylesheet" href="assets/css/site-selection.css">
+<link rel="stylesheet" href="assets/css/site-selection.css?v=9">
 		<link rel="icon" href="assets/images/favicon.png"><style>@import url('assets/fonts/tgs/fonts.css');
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;--ink:#1e1e1c;--paper:#f9f9f7;--fog:#e3e3df;--line:#c8c8c3}
@@ -434,27 +435,28 @@ figure img{object-fit:contain}
 <a class="piece" href="Works/Work4.html"><img width="1701" height="1701" data-src="assets/foto/thewrongplace.jpg" alt=""><span class="caption"><span>The wrong place</span><time>2009</time></span></a>
 <a class="piece" href="Works/Work3.html"><img width="709" height="1181" data-src="assets/foto/indignatio.jpg" alt=""><span class="caption"><span>Indignatio</span><time>2009</time></span></a>
 <a class="piece" href="Works/Work2.html"><img width="791" height="1181" data-src="assets/foto/ubermensch.jpg" alt=""><span class="caption"><span>Übermensch</span><time>2009</time></span></a>
-<a class="piece" href="Works/Work1.html"><img width="591" height="472" data-src="assets/foto/manheavenandhell.jpg" alt=""><span class="caption"><span>Man, heaven and hell</span><time>2008</time></span></a></div><div class="room"><div class="list"><a class="row" data-photo="assets/foto/13/1.jpg" href="Works/Work13.html"><time>2026</time><span>The top is never crowded</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/12/1.jpg" href="Works/Work12.html"><time>2020</time><span>Sand castles</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/11/1.jpg" href="Works/Work11.html"><time>2017</time><span>What I want to be . . . when I grow up</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/10/1.jpg" href="Works/Work10.html"><time>2017</time><span>Paper fabric</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/9/1.jpg" href="Works/Work9.html"><time>2014</time><span>Ash</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/8/1.jpg" href="Works/Work8.html"><time>2011</time><span>Mountains</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/7/1.jpg" href="Works/Work7.html"><time>2010</time><span>Man does not change</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/6/1.jpg" href="Works/Work6.html"><time>2010</time><span>The ultimate goal of world history, the amen of the universe</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/5/1.jpg" href="Works/Work5.html"><time>2010</time><span>Doubt</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/4/1.jpg" href="Works/Work4.html"><time>2009</time><span>The wrong place</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/3/1.jpg" href="Works/Work3.html"><time>2009</time><span>Indignatio</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/2/1.jpg" href="Works/Work2.html"><time>2009</time><span>Übermensch</span><span aria-hidden="true">↗</span></a>
-<a class="row" data-photo="assets/foto/1/1.jpg" href="Works/Work1.html"><time>2008</time><span>Man, heaven and hell</span><span aria-hidden="true">↗</span></a></div><figure><a id="open"><div class="index-photo"><canvas aria-hidden="true"></canvas><img alt=""></div><figcaption><span></span><small></small></figcaption></a></figure></div></main><footer id="contact"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a><a href="https://www.instagram.com/thegallery__studio/">Instagram ↗</a><a href="#top">Back to top ↑</a></footer>
+<a class="piece" href="Works/Work1.html"><img width="591" height="472" data-src="assets/foto/manheavenandhell.jpg" alt=""><span class="caption"><span>Man, heaven and hell</span><time>2008</time></span></a></div><div class="room"><div class="list"><a class="row" data-photo="assets/foto/13/1.jpg" href="Works/Work13.html"><time>2026</time><span>The top is never crowded</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/12/1.jpg" href="Works/Work12.html"><time>2020</time><span>Sand castles</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/11/1.jpg" href="Works/Work11.html"><time>2017</time><span>What I want to be . . . when I grow up</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/10/1.jpg" href="Works/Work10.html"><time>2017</time><span>Paper fabric</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/9/1.jpg" href="Works/Work9.html"><time>2014</time><span>Ash</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/8/1.jpg" href="Works/Work8.html"><time>2011</time><span>Mountains</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/7/1.jpg" href="Works/Work7.html"><time>2010</time><span>Man does not change</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/6/1.jpg" href="Works/Work6.html"><time>2010</time><span>The ultimate goal of world history, the amen of the universe</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/5/1.jpg" href="Works/Work5.html"><time>2010</time><span>Doubt</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/4/1.jpg" href="Works/Work4.html"><time>2009</time><span>The wrong place</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/3/1.jpg" href="Works/Work3.html"><time>2009</time><span>Indignatio</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/2/1.jpg" href="Works/Work2.html"><time>2009</time><span>Übermensch</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
+<a class="row" data-photo="assets/foto/1/1.jpg" href="Works/Work1.html"><time>2008</time><span>Man, heaven and hell</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a></div><figure><a id="open"><div class="index-photo"><canvas aria-hidden="true"></canvas><img alt=""></div><figcaption><span></span><small></small></figcaption></a></figure></div></main><footer id="contact"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
 <script>
 // Newest first, retaining the existing order within each year.
 const grid=document.querySelector('.archive'),pieces=[...grid.children].sort((a,b)=>Number(b.querySelector("time").textContent)-Number(a.querySelector("time").textContent));
 grid.append(...pieces);
 // Intrinsic dimensions reserve the grid while Index stays image-free until selected.
+const mobilePhotos=matchMedia('(max-width: 1024px), (any-pointer: coarse)');
 const loadCover=img=>{
  if(!img.dataset.src)return;
- img.src=img.dataset.src;
+ img.src=mobilePhotos.matches?img.dataset.src.replace('foto/','fast/').replace('.jpg','.webp'):img.dataset.src;
  delete img.dataset.src;
 };
 const covers='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
@@ -522,7 +524,7 @@ function extendWall(){
  // Only the empty 4% border overlaps the original photograph.
  const vertical=W*h>w*H;
  // Hide the white bottom scanline of Sand castles in landscape previews.
- if(vertical && pic.getAttribute('src')==='assets/foto/12/1.jpg'){
+ if(vertical && ['assets/foto/12/1.jpg','assets/fast/preview-12.webp'].includes(pic.getAttribute('src'))){
   ctx.drawImage(pic,0,h-8,w,5,x,H-Math.ceil(scale),W-2*x,Math.ceil(scale));
  }
  const length=vertical?H:W, depth=vertical?W:H;
@@ -553,10 +555,28 @@ function extendWall(){
 }
 pic.addEventListener('load',extendWall);
 new ResizeObserver(extendWall).observe(pic);
+// Keep decoded Index previews available even when a different row is selected.
+const previews=new Map();
+function previewURL(row){
+ return mobilePhotos.matches ? row.dataset.photo.replace(/foto\/(\d+)\/1.jpg$/, 'fast/preview-$1.webp') : row.dataset.photo;
+}
+function warmIndex(){
+ if(!mobilePhotos.matches || room.hidden)return;
+ for(const row of rows){
+  if(previews.has(row))continue;
+  const image=new Image();
+  image.fetchPriority=row.classList.contains('active')?'high':'low';
+  image.src=previewURL(row);
+  previews.set(row,image);
+  image.decode?.().catch(()=>previews.delete(row));
+ }
+}
 function select(row){
  rows.forEach(r=>r.classList.toggle('active',r===row));
  const title=row.querySelector('span').textContent;
- if(row.hasAttribute('href')) preview.href=row.href;else preview.removeAttribute('href');pic.src=row.dataset.photo;pic.classList.toggle('flat',!row.dataset.photo.endsWith('/1.jpg'));pic.alt=title;
+ if(row.hasAttribute('href')) preview.href=row.href;else preview.removeAttribute('href');const url=previewURL(row);
+ if(pic.getAttribute('src')!==url)pic.src=url;
+ pic.classList.toggle('flat',!row.dataset.photo.endsWith('/1.jpg'));pic.alt=title;
  preview.querySelector('span').textContent=row.hasAttribute('href')?'':'Private collection';
  preview.querySelector('small').textContent=String(rows.indexOf(row)+1).padStart(2,'0')+' / 13';
 }
@@ -593,6 +613,7 @@ pieces.forEach((piece,i)=>{
   placeLens();
  }
  piece.addEventListener('pointerenter',ev=>{
+  if(ev.pointerType==='touch')return;
   lens.style.backgroundImage='url("'+details[i]+'")';
   follow(ev);
  });
@@ -614,9 +635,13 @@ function displayView(){
   }
  }
  document.querySelectorAll('.switch a').forEach((a,i)=>{if(i===Number(index))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- if(index&&!pic.getAttribute('src'))select(rows[0]);
+ if(index){
+  select(rows.find(r=>r.classList.contains('active'))||rows[0]);
+  warmIndex();
+ }
 
 }
+mobilePhotos.addEventListener('change',displayView);
 compactWorks.addEventListener('change',displayView);
 window.addEventListener('hashchange',()=>{if(['#index','#grid',''].includes(location.hash))displayView()});
 displayView();
