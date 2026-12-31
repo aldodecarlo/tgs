@@ -58,7 +58,6 @@
     <p>the gallery | Studio · Aldo De Carlo<br><a style="text-decoration:underline;color:inherit" href="mailto:hello@thegallerystudio.art">hello@thegallerystudio.art</a></p>
     <p>Essential services deliver this website and remember your choices. Cookiebot by Usercentrics manages consent. You can browse the works without optional cookies.</p>
     <p><strong>Statistics</strong> · With your consent, Google Analytics 4 measures visits and interactions with works, navigation, languages and contact links. Analytics cookies are set for up to 180 days. Advertising features are disabled.</p>
-    <p><strong>Marketing</strong> · With your consent, the home page loads the original YouTube video. Google may receive your IP address and device information and use cookies. Otherwise a local photograph is shown.</p>
     <p>Google may process information outside the EEA. <a style="color:inherit;text-decoration:underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a></p>
     <p>Change your choices at any time below. To ask about your data, request access, correction or deletion, contact the studio. You can also contact your local data protection authority.</p>
     <div id="choices"></div>`;
@@ -74,28 +73,6 @@
   }
   const privacyButton=control(footer,'Privacy & cookies',()=>privacy.showModal());
   const choices=privacy.querySelector('#choices');
-  const video=document.querySelector('[data-tgs-video]');
-  let started=false;
-  function apply(statistics,marketing) {
-    if (live) {
-      if (statistics) enable();
-      else stop();
-    }
-    if (!video || started===marketing) return;
-    if (!marketing) {
-      // Unload the player and its third-party scripts on withdrawal.
-      location.reload();
-      return;
-    }
-    started=true;
-    const plugin=document.createElement('script');
-    plugin.src='assets/plugins/home-jarallax.js';
-    plugin.onload=()=>{
-      video.dataset.jarallaxVideo=video.dataset.tgsVideo;
-      window.jarallax(video,{speed:0.2});
-    };
-    document.head.append(plugin);
-  }
   if (live) {
     const renew=control(choices,'Cookie settings',()=>{
       privacy.close();
@@ -127,13 +104,13 @@
         available && (navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches));
       const explicit=cmp.hasResponse===true && cmp.consent.method==='explicit';
       const statistics=explicit && cmp.consent.statistics===true;
-      const marketing=explicit && cmp.consent.marketing===true;
-      const state=String(statistics)+':'+marketing;
+      const state=String(statistics);
       snapshot=consentCookie();
       if (state===previous) return;
       previous=state;
       channel?.postMessage('check');
-      apply(statistics,marketing);
+      if (statistics) enable();
+      else stop();
     }
     for (const name of ['CookiebotOnConsentReady','CookiebotOnAccept','CookiebotOnDecline']) {
       window.addEventListener(name,sync);
@@ -149,10 +126,6 @@
     document.head.append(script);
   } else {
     choices.textContent='Local preview · Cookiebot and Analytics are off. ';
-    if(video) control(choices,'Load YouTube video',()=>{
-      privacy.close();
-      apply(false,true);
-    });
   }
 
   function event(name,fields={}) {

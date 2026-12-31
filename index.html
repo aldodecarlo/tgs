@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=10"></script>
+		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=11"></script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 
@@ -57,188 +57,98 @@
 }</script>
 
 <link rel="stylesheet" href="assets/css/site-selection.css?v=10">
-		<!-- Favicon -->
-
-		<link rel="preload" as="image" href="assets/foto/13/2.jpg" fetchpriority="high">
-
+<link rel="preload" href="assets/fonts/tgs/font-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/tgs/fonts.css?v=woff2-1">
 <style>
 *,*::before,*::after{box-sizing:border-box}
-html,body{width:100%;height:100%}
+html,body{width:100%}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
-body{margin:0;overflow-x:hidden;color:#646464;font:300 1em/1.5 "Open Sans",sans-serif;background:#fff;text-align:left}
+body{margin:0;overflow-x:hidden;color:#646464;font:300 1em/1.5 "Open Sans",sans-serif;background:#f9f9f7;text-align:left}
 a{color:#141414;text-decoration:none;background-color:transparent;transition:linear .1s}
 a:hover{color:#646464;text-decoration:none}
 a:focus,a:active{box-shadow:none;outline:0}
 svg{overflow:hidden;vertical-align:middle}
-iframe{width:100%;border:0}
-.h-100{height:100%!important}
-/*------------------------------------------------
-*
-* Template name: Mono
-* Version      : 5.0.3
-* Author       : FlaTheme
-* Author URL   : http://themeforest.net/user/flatheme
-*
--------------------------------------------------*/
-body:after {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 998;
-  background: #fff;
-  width: 100%;
-  height: 100%;
+/* Only the centre row stretches when the mobile browser bars change height. */
+.home-screen{
+  min-height:100vh;
+  min-height:100dvh;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto minmax(min-content,1fr) auto;
+  padding-top:env(safe-area-inset-top,0px);
 }
-
-body.loaded:after {
-  display: none;
+.home-screen > header#top,.home-screen > footer#contact{
+  position:relative;
+  z-index:1;
+  background:#f9f9f7;
 }
-
-.preloader {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 999;
-  visibility: visible;
-  opacity: 1;
-  background: #fff;
-  width: 100%;
-  height: 100%;
-  text-align: center;
+.home-intro{
+  display:grid;place-items:center;
+  min-width:0;
+  background:#f9f9f7;color:#000;
 }
-
-.preloader div {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  -webkit-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+.home-name{
+  margin:0;
+  font:600 min(8vw,max(2.5vw,4.4vh))/1.2 Poppins,"Helvetica Neue",Arial,sans-serif;
+  font-size:min(8vw,max(2.5vw,4.4svh));
+  letter-spacing:.055em;
+  white-space:pre;
+  direction:ltr;
 }
-
-.loaded .preloader {
-  visibility: hidden;
-  opacity: 0;
-  -webkit-transition: ease-out 0.4s;
-  transition: ease-out 0.4s;
-}
-
-.preloader-2 div {
-  position: relative;
-  width: 60px;
-  height: 60px;
-}
-
-.preloader-2 div .loader-circular {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  transform-origin: center center;
-  width: 60px;
-  height: 60px;
-  margin: auto;
-  animation: loader-two-rotate 2s linear infinite;
-}
-
-.preloader-2 div .loader-path {
-  stroke: #141414;
-  stroke-dasharray: 1, 200;
-  stroke-dashoffset: 0;
-  stroke-linecap: round;
-  animation: loader-two-dash 1.5s ease-in-out infinite;
-}
-
-@keyframes loader-two-rotate {
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes loader-two-dash {
-  0% {
-    stroke-dasharray: 1, 200;
-    stroke-dashoffset: 0;
-  }
-  50% {
-    stroke-dasharray: 89, 200;
-    stroke-dashoffset: -35px;
-  }
-  100% {
-    stroke-dasharray: 89, 200;
-    stroke-dashoffset: -124px;
-  }
-}
-
-/* The existing home player already reserves 80px for navigation. */
-header#top,footer#contact{display:flex;align-items:center;justify-content:space-between;color:#1e1e1c;background:#f9f9f7;font:400 14px/1.5 Poppins,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
-header#top{position:relative;z-index:2;height:94px;padding:0 5.3vw;margin-bottom:-80px}
-header#top nav{display:flex;align-items:center;gap:3vw}
-footer#contact{min-height:140px;padding:0 5.3vw;gap:2vw;flex-wrap:wrap;border-top:1px solid #c8c8c3}
-footer#contact .logo{margin-right:auto}
-:is(header#top,footer#contact) a{font:inherit;color:inherit;text-decoration:none;padding:9px 0}
-:is(header#top,footer#contact) .logo{font-size:clamp(18px,1.53vw,28px);font-weight:600;letter-spacing:-.054em;padding:0}
-:is(header#top,footer#contact) .logo b{font-weight:400}
-:is(header#top,footer#contact) a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
-@media(max-width:800px){
- header#top{height:72px}
- header#top nav{font-size:12px;gap:3.6vw}
- footer#contact{padding-block:30px;gap:12px 20px;font-size:13px}
- footer#contact .logo{width:100%}
-}
-@media(max-width:460px){
- header#top{flex-wrap:wrap;height:auto;padding-block:16px;gap:8px}
- header#top nav{width:100%;justify-content:space-between;font-size:14px}
- :is(header#top,footer#contact) .logo{font-size:16px}
+.home-name.typing::after{content:"";display:inline-block;width:.13em;height:.91em;vertical-align:-.12em;margin-left:.06em;background:currentColor}
+.home-name.blink-off::after{visibility:hidden}
+@media(max-height:600px){
+ .home-name{font-size:min(8vw,max(20px,2.5vw),10vh)}
 }
 </style>
 <link rel="stylesheet" href="assets/css/site-navigation.css">
-<style>
-/* Home: studio contacts above, site controls below. */
-footer#contact{
- display:grid;grid-template-columns:1fr auto auto;gap:0 clamp(28px,5vw,96px);
- padding:clamp(28px,4vw,70px) var(--nav-right) max(16px,env(safe-area-inset-bottom)) var(--nav-left);
- margin:0;border:0;background:#f9f9f7;
-}
-footer#contact .logo{width:auto;margin:0;font-size:clamp(22px,2.4vw,40px);line-height:1.2}
-footer#contact a[href^="mailto"]{font-size:clamp(14px,1.24vw,21px);letter-spacing:-.03em}
-footer#contact::before{content:"";grid-column:1/-1;grid-row:2;height:1px;background:#d6d6d1;margin:clamp(24px,3vw,52px) 0 12px}
-footer#contact button,footer#contact a[href="#top"]{font-size:13px!important;color:#52524e!important;text-decoration:none!important}
-footer#contact button{grid-area:3/1;justify-self:start}
-footer#contact a[href="#top"]{grid-area:3/3;justify-self:end}
-footer#contact :is(button,a):hover{text-decoration:underline!important;text-underline-offset:5px!important}
-footer#contact :focus-visible{outline:2px solid currentColor;outline-offset:3px}
-@media(max-width:850px){
- footer#contact{grid-template-columns:1fr auto;gap:0 12px}
- footer#contact .logo{grid-column:1/-1;margin-bottom:12px}
- footer#contact::before{grid-row:3}
- footer#contact button{grid-area:4/1}
- footer#contact a[href="#top"]{grid-area:4/2}
-}
-@media(max-width:400px){
- footer#contact a:not([href="#top"]){grid-column:1/-1;justify-self:start}
- footer#contact::before{grid-row:4;margin-top:12px}
- footer#contact button{grid-area:5/1}
- footer#contact a[href="#top"]{grid-area:5/2}
-}
-</style>
 </head>
-	<body data-preloader="2">
+	<body>
+	<div class="home-screen">
 		<header id="top"><a class="logo" href="gallery.html">the gallery <b>|</b> studio</a><nav><a href="gallery.html">Works</a><a href="About.html">About</a><a href="store.html">Shop</a><a href="#contact">Contact</a></nav></header>
 
-
-
-		<!-- Home section -->
-		<main style="position:relative;height:100svh;min-height:420px;padding-top:80px;background:#fff"><div style="height:100%;background-image:url(assets/foto/13/2.jpg);background-position:38% center;background-size:cover"><div class="h-100 parallax" data-speed="0.2" data-tgs-video="https://www.youtube.com/watch?v=tM86ibKuM7w"></div></div><a href="gallery.html" style="position:absolute;inset:80px 0 0;display:flex;align-items:flex-end;justify-content:flex-end;padding:5vw"><span style="background:#f9f9f7;color:#1e1e1c;padding:14px 24px;font-size:16px">Works <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a></main>
-
-		<footer id="contact"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
-		<div class='preloader preloader-2'><div><svg class='loader-circular' viewBox='25 25 50 50'><circle class='loader-path' cx='50' cy='50' r='20' fill='none' stroke-width='2' stroke-miterlimit='10'/></svg></div></div>
+<main class="home-intro">
+  <h1 class="home-name" aria-label="the gallery | studio"><span aria-hidden="true">the gallery | studio</span></h1>
+</main>
 <script>
-window.addEventListener('load',()=>document.body.classList.add('loaded'),{once:true});
+(()=>{
+  const heading=document.querySelector('.home-name');
+  const line=heading.querySelector('span');
+  const name=line.textContent;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const step=150, blink=520, duration=name.length*step+4*blink;
+  let timer;
+
+  function start(){
+    clearTimeout(timer);
+    if(reduced.matches){
+      heading.classList.remove('typing','blink-off');
+      line.textContent=name;
+      return;
+    }
+    if(document.hidden)return;
+    heading.classList.add('typing');
+    const origin=performance.now();
+    function draw(){
+      const time=(performance.now()-origin)%duration;
+      const count=Math.min(name.length,Math.floor(time/step));
+      const hold=time-name.length*step;
+      const phase=Math.floor(hold/blink);
+      const next=hold<0 ? (count+1)*step : name.length*step+(phase+1)*blink;
+      if(line.textContent!==name.slice(0,count))line.textContent=name.slice(0,count);
+      heading.classList.toggle('blink-off',hold>=0 && phase%2===1);
+      timer=setTimeout(draw,Math.ceil(next-time));
+    }
+    draw();
+  }
+  reduced.addEventListener('change',start);
+  document.addEventListener('visibilitychange',start);
+  start();
+})();
 </script>
 
+<footer id="contact"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
+	</div>
 </body>
 </html>
