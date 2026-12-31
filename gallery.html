@@ -9,12 +9,12 @@ const tgsSmallPreview=()=>navigator.maxTouchPoints>0 || matchMedia('(max-width:1
 // Start the first row before layout. Index has its own lightweight previews.
 (()=>{
  const compact=matchMedia('(max-width:539px),(any-pointer:coarse) and (max-height:469px)').matches;
- const firstRow=['thetop','sandcastles','whatiwanttobe','paperfabric'];
+ const covers=['thetop','sandcastles','whatiwanttobe','paperfabric','ash','mountains','mandoesnotchange','theultimategoalofworldhistory'];
  const columns=innerWidth>=1280?4:innerWidth>=992?3:2;
- const initial=compact||location.hash==='#index'?['preview-13']:firstRow.slice(0,columns);
+ const initial=compact||location.hash==='#index'?['preview-13']:covers.slice(0,tgsSmallPreview()?columns*2:columns);
  for(const name of initial){
   const link=document.createElement('link');
-  link.rel='preload';link.as='image';link.fetchPriority='high';
+  link.rel='preload';link.as='image';link.fetchPriority=initial.indexOf(name)<columns?'high':'auto';
   link.href=name==='preview-13'&&!tgsSmallPreview()?'assets/foto/13/1.jpg':'assets/fast/'+name+'.webp';
   document.head.append(link);
  }
@@ -424,7 +424,7 @@ figure img{object-fit:contain}
  .archive .private .caption{position:absolute;inset:0;margin:0;pointer-events:none}
  .archive .collection-label{display:none}
 }
-</style><link rel="stylesheet" href="assets/css/site-navigation.css?v=12">
+</style><link rel="stylesheet" href="assets/css/site-navigation.css?v=13">
 </head><body><header id="top"><a class="logo" href="gallery.html">the gallery <b>|</b> studio</a><nav><a href="#grid" aria-current="page">Works</a><a href="About.html">About</a><a href="store.html">Shop</a><a href="#contact">Contact</a></nav></header>
 <main><div class="mast"><div class="wall"><div><h1>Works</h1><p class="question">What form does<br>a question take?</p></div></div><p>13 works &nbsp; / &nbsp; 2008–2026</p><nav class="switch" aria-label="Gallery view"><a href="#grid">Grid</a><a href="#index">Index</a></nav></div>
 <div class="archive"><a class="piece" href="Works/Work13.html"><img width="721" height="1182" data-src="assets/foto/thetop.jpg" alt=""><span class="caption"><span>The top is never crowded</span><time>2026</time></span></a>
@@ -451,23 +451,35 @@ figure img{object-fit:contain}
 <a class="row" data-photo="assets/foto/4/1.jpg" href="Works/Work4.html"><time>2009</time><span>The wrong place</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
 <a class="row" data-photo="assets/foto/3/1.jpg" href="Works/Work3.html"><time>2009</time><span>Indignatio</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
 <a class="row" data-photo="assets/foto/2/1.jpg" href="Works/Work2.html"><time>2009</time><span>Übermensch</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a>
-<a class="row" data-photo="assets/foto/1/1.jpg" href="Works/Work1.html"><time>2008</time><span>Man, heaven and hell</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a></div><figure><a id="open"><div class="index-photo"><canvas aria-hidden="true"></canvas><img alt=""></div><figcaption><span></span><small></small></figcaption></a></figure></div></main><footer id="contact"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
+<a class="row" data-photo="assets/foto/1/1.jpg" href="Works/Work1.html"><time>2008</time><span>Man, heaven and hell</span><span aria-hidden="true"><svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></span></a></div><figure><a id="open"><div class="index-photo"><canvas aria-hidden="true"></canvas><img alt=""></div><figcaption><span></span><small></small></figcaption></a></figure></div></main><footer id="contact"><div class="identity"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a></div><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
 <script>
 // Newest first, retaining the existing order within each year.
 const grid=document.querySelector('.archive'),pieces=[...grid.children].sort((a,b)=>Number(b.querySelector("time").textContent)-Number(a.querySelector("time").textContent));
 grid.append(...pieces);
-// All thirteen covers together weigh about 245 kB. Fetch once when Grid opens.
+// Start the first two tablet rows early. Queue lower rows as they approach.
+function loadCover(img,priority){
+ const original=img.dataset.src;
+ if(!original)return;
+ img.fetchPriority=priority;
+ img.decoding='async';
+ img.addEventListener('error',()=>{img.src=original},{once:true});
+ img.src=original.replace('foto/','fast/').replace('.jpg','.webp');
+ delete img.dataset.src;
+}
+const upcoming='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting)continue;
+  upcoming.unobserve(entry.target);
+  loadCover(entry.target.querySelector('img'),'auto');
+ }
+},{rootMargin:'500px 0px'}):null;
 function loadGrid(){
  const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
  pieces.forEach((piece,i)=>{
   const img=piece.querySelector('img');
   if(!img.dataset.src)return;
-  const original=img.dataset.src;
-  img.fetchPriority=i<columns?'high':'low';
-  img.decoding='async';
-  img.addEventListener('error',()=>{img.src=original},{once:true});
-  img.src=original.replace('foto/','fast/').replace('.jpg','.webp');
-  delete img.dataset.src;
+  if(upcoming && tgsSmallPreview() && i>=columns*2)upcoming.observe(piece);
+  else loadCover(img,i<columns?'high':i<columns*2?'auto':'low');
  });
 }
 function packGallery(){
@@ -575,6 +587,17 @@ function warmIndex(){
   image.decode?.().catch(()=>previews.delete(row));
  }
 }
+// Reuse the same cover URL on navigation, without downloading all 13 works.
+function primeWork(link){
+ if(!tgsSmallPreview() || !link || link.dataset.primed)return;
+ const number=link.href.match(/Work(\d+)\.html$/)?.[1];
+ if(!number)return;
+ const image=new Image();
+ image.fetchPriority='high';
+ image.src='assets/fast/'+number+'-1.webp';
+ link.dataset.primed='1';
+}
+grid.addEventListener('pointerdown',e=>primeWork(e.target.closest('a.piece')),{passive:true});
 function select(row){
  rows.forEach(r=>r.classList.toggle('active',r===row));
  const title=row.querySelector('span').textContent;
@@ -588,7 +611,7 @@ function select(row){
 for(const row of rows){
  row.onpointerenter=e=>{if(e.pointerType==='mouse')select(row)};
  row.onfocus=()=>select(row);
- row.onpointerdown=e=>{row.dataset.pick=e.pointerType==='touch'&&!row.classList.contains('active')?'1':'0'};
+ row.onpointerdown=e=>{primeWork(row);row.dataset.pick=e.pointerType==='touch'&&!row.classList.contains('active')?'1':'0'};
  if(row.classList.contains('private'))row.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();select(row)}};
  row.onclick=e=>{if(row.classList.contains('private'))select(row);if(e.detail&&row.dataset.pick==='1'){e.preventDefault();select(row);row.dataset.pick='0'}}
 }
@@ -636,7 +659,7 @@ function displayView(){
  if(!index){
   packGallery();
   loadGrid();
-  if(navigator.maxTouchPoints>0)warmIndex();
+
  }
  document.querySelectorAll('.switch a').forEach((a,i)=>{if(i===Number(index))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(index){

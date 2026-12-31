@@ -89,3 +89,13 @@ html:has(#fullPhotos[open]){overflow:hidden}
 @media(max-width:480px){#model .actions{gap:9px;font-size:11px}#model .actions button+button{margin:0}#model .actions span{font-size:10px}}
 @media(max-width:370px){#model .actions:has(button+button) span{font-size:0}#model .actions:has(button+button) span:before{content:'↔';font-size:17px}}
 @media(orientation:landscape) and (max-height:490px){#model .intro h1{font-size:clamp(15.64px,2.94vw,26.68px)}#model .intro .meta{font-size:12px}}
+
+/* Only the wall at the top and bottom blends into the existing wall gradient.
+   The full-photo dialog and the other slides keep their original framing. */
+@media(max-width:540px) and (orientation:portrait){
+ section.opening > .plates picture.wall-fit img{
+  height:min(100%,146vw);margin-block:auto;
+  -webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
+  mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);
+ }
+}

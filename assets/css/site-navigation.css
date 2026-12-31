@@ -10,6 +10,8 @@ footer#contact{
  margin-inline:var(--nav-left) var(--nav-right);padding:0 0 env(safe-area-inset-bottom,0px);
  min-height:140px;border-top:1px solid #c8c8c3;flex-wrap:wrap;gap:0 2vw
 }
+footer#contact .identity{display:contents}
+footer#contact .mobile-top{display:none}
 footer#contact .logo{margin-right:auto;width:auto}
 :is(header#top,footer#contact) a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:0;white-space:nowrap;color:inherit;text-decoration:none}
 :is(header#top,footer#contact) .logo{font-size:clamp(18px,1.53vw,28px);font-weight:600;letter-spacing:-.054em;white-space:nowrap}
@@ -27,13 +29,10 @@ header#top nav [aria-current],:is(header#top,footer#contact) a:not(.logo):hover{
  header#top{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
  header#top nav{width:100%;justify-content:space-between;font-size:14px}
  :is(header#top,footer#contact) .logo{font-size:16px}
- footer#contact{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:0 8px;justify-items:start}
- footer#contact .logo{grid-column:1/-1}
- footer#contact a[href^="mailto:"]{min-width:0;white-space:normal;overflow-wrap:anywhere}
- footer#contact a[href*="instagram.com"],footer#contact button{grid-column:2;justify-self:end}
-}
-@media(max-width:340px){
- footer#contact{font-size:12px}
+ footer#contact{gap:0 6px;padding-block:8px max(10px,env(safe-area-inset-bottom,0px));font-size:clamp(12px,3.4vw,13px)}
+ footer#contact .identity{display:flex;width:100%;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+ footer#contact .identity .logo{width:auto;margin:0;font-size:clamp(14px,4.2vw,16px)}
+ footer#contact .mobile-top{display:inline-flex}
 }
 @media(orientation:landscape) and (max-height:540px) and (min-width:541px){
  :root{--tgs-mast:52px}

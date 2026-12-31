@@ -171,6 +171,12 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>{
 show(0,false);
 // Small mobile slides can be fetched before the first swipe.
 if(tgsFastMedia){
- photos.forEach((_,i)=>prepare(i));
+ const warmSlides=()=>photos.forEach((_,i)=>prepare(i));
+ if(!tgsTablet || photos[0].complete)warmSlides();
+ else{
+  // Give the first frame and the model a head start on tablet.
+  photos[0].addEventListener('load',warmSlides,{once:true});
+  photos[0].addEventListener('error',warmSlides,{once:true});
+ }
 }
 })();
