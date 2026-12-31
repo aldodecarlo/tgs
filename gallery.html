@@ -1,19 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=9"></script>
+		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=10"></script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 		<script>
-// Start the visible row before layout, without loading Grid covers in Index.
+// Use touch capability as well as layout, including iPadOS desktop mode.
+const tgsSmallPreview=()=>navigator.maxTouchPoints>0 || matchMedia('(max-width:1024px),(any-pointer:coarse),(hover:none)').matches;
+// Start the first row before layout. Index has its own lightweight previews.
 (()=>{
- const mobile=matchMedia("(max-width: 1024px), (any-pointer: coarse)").matches;
  const compact=matchMedia('(max-width:539px),(any-pointer:coarse) and (max-height:469px)').matches;
- const firstRow=["assets/foto/thetop.jpg", "assets/foto/sandcastles.jpg", "assets/foto/whatiwanttobe.jpg", "assets/foto/paperfabric.jpg"];
+ const firstRow=['thetop','sandcastles','whatiwanttobe','paperfabric'];
  const columns=innerWidth>=1280?4:innerWidth>=992?3:2;
- const initial=compact||location.hash==='#index'?[mobile?'assets/fast/preview-13.webp':'assets/foto/13/1.jpg']:firstRow.slice(0,columns);
- for(const href of initial){
+ const initial=compact||location.hash==='#index'?['preview-13']:firstRow.slice(0,columns);
+ for(const name of initial){
   const link=document.createElement('link');
-  link.rel='preload';link.as='image';link.href=mobile?href.replace('foto/','fast/').replace('.jpg','.webp'):href;
+  link.rel='preload';link.as='image';link.fetchPriority='high';
+  link.href=name==='preview-13'&&!tgsSmallPreview()?'assets/foto/13/1.jpg':'assets/fast/'+name+'.webp';
   document.head.append(link);
  }
 })();
@@ -21,6 +23,8 @@
 
         
 		<title>Works by Aldo De Carlo, 2008–2026 | the gallery studio</title>
+<link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon.png?v=tgs1">
+<link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg?v=tgs1">
 <link rel="canonical" href="https://thegallerystudio.art/gallery.html">
 <meta name="description" content="Explore thirteen works by Aldo De Carlo, created between 2008 and 2026, through photographs, interactive 3D views and the artist’s own words.">
 <meta property="og:url" content="https://thegallerystudio.art/gallery.html">
@@ -291,8 +295,8 @@
   ]
 }</script>
 
-<link rel="stylesheet" href="assets/css/site-selection.css?v=9.1">
-		<link rel="icon" href="assets/images/favicon.png"><style>@import url('assets/fonts/tgs/fonts.css');
+<link rel="stylesheet" href="assets/css/site-selection.css?v=10">
+		<style>@import url('assets/fonts/tgs/fonts.css?v=woff2-1');
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;--ink:#1e1e1c;--paper:#f9f9f7;--fog:#e3e3df;--line:#c8c8c3}
 body{margin:0;color:var(--ink);background:var(--paper);font:400 14px/1.5 Poppins,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.02em}
@@ -452,24 +456,19 @@ figure img{object-fit:contain}
 // Newest first, retaining the existing order within each year.
 const grid=document.querySelector('.archive'),pieces=[...grid.children].sort((a,b)=>Number(b.querySelector("time").textContent)-Number(a.querySelector("time").textContent));
 grid.append(...pieces);
-// Intrinsic dimensions reserve the grid while Index stays image-free until selected.
-const mobilePhotos=matchMedia('(max-width: 1024px), (any-pointer: coarse)');
-const loadCover=img=>{
- if(!img.dataset.src)return;
- img.src=mobilePhotos.matches?img.dataset.src.replace('foto/','fast/').replace('.jpg','.webp'):img.dataset.src;
- delete img.dataset.src;
-};
-const covers='IntersectionObserver' in window ? new IntersectionObserver(entries=>{
- for(const entry of entries){
-  if(!entry.isIntersecting || grid.hidden)continue;
-  loadCover(entry.target);
-  covers.unobserve(entry.target);
- }
-},{rootMargin:'120px 0px'}) : null;
-for(const piece of pieces){
- const img=piece.querySelector('img');
- if(covers)covers.observe(img);else loadCover(img);
- piece.addEventListener('focus',()=>loadCover(img));
+// All thirteen covers together weigh about 245 kB. Fetch once when Grid opens.
+function loadGrid(){
+ const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+ pieces.forEach((piece,i)=>{
+  const img=piece.querySelector('img');
+  if(!img.dataset.src)return;
+  const original=img.dataset.src;
+  img.fetchPriority=i<columns?'high':'low';
+  img.decoding='async';
+  img.addEventListener('error',()=>{img.src=original},{once:true});
+  img.src=original.replace('foto/','fast/').replace('.jpg','.webp');
+  delete img.dataset.src;
+ });
 }
 function packGallery(){
  if(grid.hidden || !grid.clientWidth)return;
@@ -554,18 +553,23 @@ function extendWall(){
  }
 }
 pic.addEventListener('load',extendWall);
+pic.addEventListener('error',()=>{
+ const active=rows.find(row=>row.classList.contains('active'));
+ if(active && pic.getAttribute('src')===previewURL(active))pic.src=active.dataset.photo;
+});
 new ResizeObserver(extendWall).observe(pic);
 // Keep decoded Index previews available even when a different row is selected.
 const previews=new Map();
 function previewURL(row){
- return mobilePhotos.matches ? row.dataset.photo.replace(/foto\/(\d+)\/1.jpg$/, 'fast/preview-$1.webp') : row.dataset.photo;
+ if(!tgsSmallPreview())return row.dataset.photo;
+ return row.dataset.photo.replace(/foto\/(\d+)\/1.jpg$/, 'fast/preview-$1.webp');
 }
 function warmIndex(){
- if(!mobilePhotos.matches || room.hidden)return;
+ if(!tgsSmallPreview())return;
  for(const row of rows){
   if(previews.has(row))continue;
   const image=new Image();
-  image.fetchPriority=row.classList.contains('active')?'high':'low';
+  image.fetchPriority=!room.hidden && row.classList.contains('active')?'high':'low';
   image.src=previewURL(row);
   previews.set(row,image);
   image.decode?.().catch(()=>previews.delete(row));
@@ -574,7 +578,8 @@ function warmIndex(){
 function select(row){
  rows.forEach(r=>r.classList.toggle('active',r===row));
  const title=row.querySelector('span').textContent;
- if(row.hasAttribute('href')) preview.href=row.href;else preview.removeAttribute('href');const url=previewURL(row);
+ if(row.hasAttribute('href')) preview.href=row.href;else preview.removeAttribute('href');
+ const url=previewURL(row);
  if(pic.getAttribute('src')!==url)pic.src=url;
  pic.classList.toggle('flat',!row.dataset.photo.endsWith('/1.jpg'));pic.alt=title;
  preview.querySelector('span').textContent=row.hasAttribute('href')?'':'Private collection';
@@ -614,7 +619,8 @@ pieces.forEach((piece,i)=>{
  }
  piece.addEventListener('pointerenter',ev=>{
   if(ev.pointerType==='touch')return;
-  lens.style.backgroundImage='url("'+details[i]+'")';
+  const detail=navigator.maxTouchPoints>0 ? details[i].replace(/foto\/(\d+)\/(\d+)\.jpg$/, 'fast/$1-$2.webp') : details[i];
+  lens.style.backgroundImage='url("'+detail+'")';
   follow(ev);
  });
  piece.addEventListener('pointermove',follow);
@@ -629,10 +635,8 @@ function displayView(){
  grid.hidden=index;room.hidden=!index;
  if(!index){
   packGallery();
-  for(const piece of pieces){
-   const rect=piece.getBoundingClientRect();
-   if(rect.bottom>=0 && rect.top<=innerHeight+120)loadCover(piece.querySelector('img'));
-  }
+  loadGrid();
+  if(navigator.maxTouchPoints>0)warmIndex();
  }
  document.querySelectorAll('.switch a').forEach((a,i)=>{if(i===Number(index))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(index){
@@ -641,7 +645,7 @@ function displayView(){
  }
 
 }
-mobilePhotos.addEventListener('change',displayView);
+matchMedia('(max-width:1024px)').addEventListener('change',displayView);
 compactWorks.addEventListener('change',displayView);
 window.addEventListener('hashchange',()=>{if(['#index','#grid',''].includes(location.hash))displayView()});
 displayView();

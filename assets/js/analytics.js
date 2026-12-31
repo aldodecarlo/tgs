@@ -72,7 +72,7 @@
     parent.append(button);
     return button;
   }
-  control(footer,'Privacy & cookies',()=>privacy.showModal());
+  const privacyButton=control(footer,'Privacy & cookies',()=>privacy.showModal());
   const choices=privacy.querySelector('#choices');
   const video=document.querySelector('[data-tgs-video]');
   let started=false;
@@ -120,7 +120,11 @@
     function sync(){
       const cmp=window.Cookiebot;
       if (!cmp?.consent) return;
-      renew.disabled=false;
+      const available=typeof cmp.renew==='function' && footer.contains(privacyButton);
+      renew.disabled=!available;
+      // Keep the floating control as a fallback if the footer cannot reopen consent.
+      document.documentElement.classList.toggle('tgs-footer-consent',
+        available && (navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches));
       const explicit=cmp.hasResponse===true && cmp.consent.method==='explicit';
       const statistics=explicit && cmp.consent.statistics===true;
       const marketing=explicit && cmp.consent.marketing===true;

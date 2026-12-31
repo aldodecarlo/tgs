@@ -170,7 +170,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link=>{
 });
 show(0,false);
 // Small mobile slides can be fetched before the first swipe.
-if(matchMedia('(max-width: 1024px), (any-pointer: coarse)').matches){
+if(tgsFastMedia){
  photos.forEach((_,i)=>prepare(i));
 }
 })();

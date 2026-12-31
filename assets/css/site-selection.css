@@ -135,3 +135,8 @@ picture.tgs-photo { display:contents }
 #CybotCookiebotDialog input:enabled:checked + .CybotCookiebotDialogBodyLevelButtonSliderWrapper .CybotCookiebotDialogBodyLevelButtonSlider {
   background-color:var(--tgs-fuchsia) !important;
 }
+
+/* Remove only the launcher on touch devices. Keep the consent dialog available. */
+html.tgs-footer-consent #CookiebotWidget:not(.CookiebotWidget-open) {
+  display:none !important;
+}
