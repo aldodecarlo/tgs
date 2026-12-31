@@ -67,10 +67,6 @@ picture.tgs-photo { display:contents }
 #CybotCookiebotDialog #CybotCookiebotDialogBodyEdgeMoreDetailsLink::after {
   border-color:var(--tgs-fuchsia) !important;
 }
-#CybotCookiebotDialog input:checked:not(:disabled) + .CybotCookiebotDialogBodyLevelButtonSlider {
-  background-color:var(--tgs-fuchsia) !important;
-}
-#CybotCookiebotDialog :focus-visible {outline:2px solid #191815 !important}
 @media(min-width:960px) {
   #CybotCookiebotDialog.CybotEdge #CybotCookiebotDialogBodyButtonsWrapper {
     display:flex !important;
@@ -81,4 +77,61 @@ picture.tgs-photo { display:contents }
     flex:1 1 200px !important;
     margin:0 !important;
   }
+}
+
+/* Cookiebot renders the returning visitor's controls outside the Swift banner. */
+#CookiebotWidget, #CybotCookiebotDialog {
+  --tgs-fuchsia-text:#b01660;
+}
+#CookiebotWidget button.CookiebotWidget-logo {
+  background-color:var(--tgs-fuchsia) !important;
+}
+#CookiebotWidget button.CookiebotWidget-logo svg path {
+  fill:#191815 !important;
+}
+#CookiebotWidget .Cookiebotwidget-consent-icon svg,
+#CookiebotWidget .Cookiebotwidget-consent-icon svg path {
+  fill:var(--tgs-fuchsia) !important;
+}
+#CookiebotWidget .CookiebotWidget-consent-details button.CookiebotWidget-show-consent-details,
+#CookiebotWidget .CookiebotWidget-consent-details a,
+#CybotCookiebotDialog #CybotCookiebotDialogBodyEdgeMoreDetailsLink,
+#CybotCookiebotDialog [role="tab"][aria-selected="true"],
+#CybotCookiebotDialog a:not(#CybotCookiebotDialogPoweredbyCybot):hover {
+  color:var(--tgs-fuchsia-text) !important;
+  border-color:var(--tgs-fuchsia) !important;
+}
+#CookiebotWidget .CookiebotWidget-show-consent-details svg,
+#CookiebotWidget .CookiebotWidget-show-consent-details svg path,
+#CookiebotWidget .CookiebotWidget-close:hover svg,
+#CybotCookiebotDialog button:hover svg {
+  fill:var(--tgs-fuchsia-text) !important;
+}
+#CookiebotWidget button#CookiebotWidget-btn-change,
+#CookiebotWidget button#CookiebotWidget-btn-withdraw {
+  color:#191815 !important;
+  border-color:var(--tgs-fuchsia) !important;
+  background-color:var(--tgs-fuchsia) !important;
+}
+#CookiebotWidget button#CookiebotWidget-btn-withdraw {
+  background-color:#fff !important;
+}
+#CookiebotWidget button#CookiebotWidget-btn-change:is(:hover,:active),
+#CookiebotWidget button#CookiebotWidget-btn-withdraw:is(:hover,:active),
+#CookiebotWidget button.CookiebotWidget-logo:is(:hover,:active) {
+  background-color:#ff8dbd !important;
+}
+#CookiebotWidget :focus-visible,
+#CybotCookiebotDialog :focus-visible {
+  outline:2px solid var(--tgs-fuchsia-text) !important;
+  outline-offset:2px !important;
+  box-shadow:none !important;
+}
+#CybotCookiebotDialog [role="tab"]:hover,
+#CybotCookiebotDialog button:not(.CybotCookiebotDialogBodyButton):hover {
+  color:var(--tgs-fuchsia-text) !important;
+}
+#CybotCookiebotDialog input:enabled:checked + .CybotCookiebotDialogBodyLevelButtonSlider,
+#CybotCookiebotDialog input:enabled:checked + .CybotCookiebotDialogBodyLevelButtonSliderWrapper .CybotCookiebotDialogBodyLevelButtonSlider {
+  background-color:var(--tgs-fuchsia) !important;
 }
