@@ -1,11 +1,23 @@
 (()=>{
+const canvas=document.querySelector('#head'),reset=document.querySelector('#home');
+let yaw=-.37,pitch=.025,a=yaw,b=pitch,down=null,frame=0,zoom=1;
+const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
+if(!gl)return;
+
 // Signed component deltas, encoded as zigzag varints. No vertex quantization.
 function unpack(text,length,stride,Type){
- const bytes=atob(text), values=new Type(length);
+ let bytes;
+ if(Uint8Array.fromBase64)bytes=Uint8Array.fromBase64(text);
+ else{
+  const raw=atob(text);
+  bytes=new Uint8Array(raw.length);
+  for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);
+ }
+ const values=new Type(length);
  let p=0;
  for(let i=0;i<length;i++){
   let b,x=0,shift=0;
-  do{b=bytes.charCodeAt(p++);x|=(b&127)<<shift;shift+=7}while(b&128);
+  do{b=bytes[p++];x|=(b&127)<<shift;shift+=7}while(b&128);
   values[i]=(i<stride?0:values[i-stride])+((x>>>1)^-(x&1));
  }
  return values;
@@ -40,10 +52,6 @@ const base=vp/6;
 for(let k=0;k<model.length;k++) {vertices[vp++]=model[k]/(k%6<3?100:30000);};
 for(let f of faces){indices[ip++]=f+base;};
 }
-const canvas=document.querySelector('#head'),reset=document.querySelector('#home');
-let yaw=-.37,pitch=.025,a=yaw,b=pitch,down=null,frame=0,zoom=1;
-const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true});
-if(!gl)return;
 const program=gl.createProgram();
 function shader(type,code){const sh=gl.createShader(type);gl.shaderSource(sh,'#version 300 es\n'+code);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));gl.attachShader(program,sh)}
 shader(gl.VERTEX_SHADER,`
@@ -75,7 +83,12 @@ buffer(gl.ARRAY_BUFFER,vertices);buffer(gl.ELEMENT_ARRAY_BUFFER,indices);
 for(let j=0;j<2;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,3,gl.FLOAT,false,24,j*12)}
 const angle=gl.getUniformLocation(program,'angles'),factor=gl.getUniformLocation(program,'scale');
 function draw(){let w=canvas.width,h=canvas.height,k=Math.min(w/252,h/350)*zoom;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(angle,yaw,pitch);gl.uniform2f(factor,2*k/w,-2*k/h);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_INT,0)}
-function resize(){let r=Math.min(2,devicePixelRatio);canvas.width=Math.max(1,canvas.clientWidth*r);canvas.height=Math.max(1,canvas.clientHeight*r);gl.viewport(0,0,canvas.width,canvas.height);draw()}
+let sized=false;
+function resize(){
+ const r=Math.min(2,devicePixelRatio),w=Math.max(1,Math.floor(canvas.clientWidth*r)),h=Math.max(1,Math.floor(canvas.clientHeight*r));
+ if(sized && canvas.width===w && canvas.height===h)return;
+ sized=true;canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);draw()
+}
 function tick(){frame=0;yaw+=(a-yaw)*.28;pitch+=(b-pitch)*.28;if(Math.abs(a-yaw)+Math.abs(b-pitch)>.001)frame=requestAnimationFrame(tick);else{yaw=a;pitch=b}draw()}
 function turn(x,y){a=x;b=Math.max(-.57,Math.min(.57,y));if(!frame)frame=requestAnimationFrame(tick)}
 const zero=()=>{turn(Math.round(a/(2*Math.PI))*2*Math.PI,0)};

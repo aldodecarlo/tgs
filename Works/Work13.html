@@ -4,16 +4,23 @@ const tgsPhotoMedia=matchMedia('(max-width: 1024px), (any-pointer: coarse), (hov
 const tgsFastMedia=navigator.maxTouchPoints>0 || tgsPhotoMedia.matches;
 const tgsTablet=(navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches)
  && Math.min(screen.width,screen.height)>=600;
-const tgsModel=tgsTablet?'../assets/js/models/tablet-13.js':'../assets/js/models/work-13.js';
-if(tgsFastMedia){
- const cover=document.createElement('link');
- cover.rel='preload';cover.as='image';cover.type='image/webp';cover.fetchPriority='high';
- cover.href='../assets/fast/13-1.webp';
- document.head.append(cover);
- const modelHint=document.createElement('link');
- modelHint.rel='preload';modelHint.as='script';modelHint.fetchPriority=tgsTablet?'auto':'low';
- modelHint.href=tgsModel;
- document.head.append(modelHint);
+const tgsOriginal='../assets/js/models/work-13.js';
+// Keep the tested phone bundle. Desktop and tablet load their own textures in parallel.
+const tgsPhone=navigator.maxTouchPoints>0 && !tgsTablet;
+const tgsModel=tgsPhone?tgsOriginal:'../assets/js/models/tablet-13.js?v=15';
+const tgsTextures=tgsPhone?[]:tgsTablet?["../assets/fast/texture/13-efd41659b33c.jpg", "../assets/fast/texture/13-02162b67decb.jpg"]:
+ ["../assets/fast/texture/13-88f96409ec2b.jpg", "../assets/fast/texture/13-a6635df0386d.jpg"];
+const coverHint=document.createElement('link');
+coverHint.rel='preload';coverHint.as='image';coverHint.fetchPriority='high';
+coverHint.href=tgsFastMedia?'../assets/fast/13-1.webp':'../assets/foto/13/1.jpg';
+document.head.append(coverHint);
+const modelHint=document.createElement('link');
+modelHint.rel='preload';modelHint.as='script';modelHint.href=tgsModel;
+document.head.append(modelHint);
+for(const href of tgsTextures){
+ const link=document.createElement('link');
+ link.rel='preload';link.as='image';link.href=href;
+ document.head.append(link);
 }
 </script>
 <title>The top is never crowded (2026) — Aldo De Carlo</title>
@@ -213,6 +220,26 @@ section.opening .plates,section.opening .plates img{filter:none;box-shadow:none;
 <div class="sequence"><button class="dot" aria-label="Photograph 1"></button><button class="dot" aria-label="Photograph 2"></button><button class="dot" aria-label="Photograph 3"></button></div>
 
 <a class="to-model" href="#model">View in 3D <span aria-hidden="true">↓</span></a></section><section class="hero" id="model"><div class="intro"><h1>The top is<br><span style="white-space:nowrap">never crowded</span></h1><p class="meta">2026 &nbsp; / &nbsp; 60 × 100 cm</p><a class="down" href="#work"><span>↓</span> About the work</a></div><div class="artstage"><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/13-1.webp"><img class="still" src="../assets/foto/13/1.jpg" alt="The top is never crowded, small figures ascending a sculpted white mountain"></picture><canvas id="work3d" tabindex="0" aria-label="The top is never crowded. Drag or use arrow keys to rotate. Home to reset."></canvas><div class="actions"><span>↔ &nbsp; Drag to rotate</span><button id="reset">Reset</button><a id="viewAR" rel="ar" href="../assets/works/13/TheTop-160.usdz#allowsContentScaling=0" aria-label="View in AR · Centre 160 cm above the floor"><img src="../assets/works/1/ar.svg" width="25" height="25" alt=""></a></div></div></section>
+<script>
+// The stage now exists, so initialisation does not depend on scrolling.
+(()=>{
+ const stage=document.querySelector('.artstage');
+ let started=false;
+ function start(path){
+  if(started)return;
+  started=true;
+  const asset=document.createElement('script');
+  asset.src=path;
+  asset.onerror=()=>{
+   started=false;
+   if(path!==tgsOriginal)start(tgsOriginal);
+  };
+  document.head.append(asset);
+ }
+ start(tgsModel);
+ stage.addEventListener('pointerdown',()=>start(tgsOriginal));
+})();
+</script>
 <section class="statement" id="work"><div class="essay"><h2>About the work</h2><div class="tgs-language" role="group" aria-label="Description language"><button type="button" lang="en" aria-pressed="true" aria-controls="description">English</button><button type="button" lang="it" aria-pressed="false" aria-controls="description">Italiano</button></div><div class="tgs-copy" id="description" aria-live="polite" aria-atomic="true"><div lang="en" aria-hidden="false"><p>The mountain is not a place: it is a decision.</p><p>At its base, the crowd gathers, numerous and compact, where risk is minimal and effort is shared. Here, life unfolds predictably, shaped by compromises, complaints, and responsibilities constantly shifted onto others. It is the realm of apparent safety, where people settle for what is available rather than what is possible.</p><p>As the ascent continues, the path grows steeper and the number of people diminishes. Every step demands courage, solitude, and sacrifice. Not everyone accepts the weight of uncertainty, and many choose to stop along the way.</p><p>The summit is almost empty. Not because it is forbidden, but because few are willing to risk enough to reach it. At the top there is no privilege, only consequence: the result of uncomfortable choices and an effort that allows no excuses.</p><p>The mountain reveals a simple yet unsettling truth: not everyone truly wants to reach the top.</p></div><div lang="it" aria-hidden="true" inert><p>La montagna non è un luogo: è una decisione.</p><p>Alla base si concentra la folla, numerosa e compatta, dove il rischio è minimo e la fatica è condivisa. Qui la vita scorre prevedibile, tra compromessi, lamentele e responsabilità sempre affidate ad altri. È il territorio della sicurezza apparente, dove ci si accontenta di ciò che è disponibile, non di ciò che è possibile.</p><p>Salendo, il sentiero si fa più ripido e le persone diminuiscono. Ogni passo richiede coraggio, solitudine, rinunce. Non tutti accettano il peso dell’incertezza, e molti si fermano prima.</p><p>La cima è quasi vuota. Non perché sia proibita, ma perché pochi sono disposti a rischiare abbastanza per raggiungerla. In alto non c’è privilegio, ma conseguenza: il risultato di scelte scomode e di una fatica che non ammette scuse.</p><p>La montagna racconta una verità semplice e scomoda: non tutti vogliono davvero arrivare in cima.</p></div></div><script src="../assets/js/work-language.js"></script><a class="enquire" href="mailto:aldodecarlo@gmail.com?subject=Enquiry%20%E2%80%94%20The%20top%20is%20never%20crowded">Enquire about this work <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><button class="work-share" type="button" hidden data-url="https://thegallerystudio.art/Works/Work13.html">Share</button></div></section>
 
 <div class="end"><a href="../gallery.html">← All works</a><a href="#model">Back to 3D ↑</a></div></main><script>
@@ -221,37 +248,4 @@ if(tgsFastMedia && !tgsPhotoMedia.matches){
 }
 </script>
 <footer id="contact"><div class="identity"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a></div><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
-<script src="../assets/js/work-opening.js?v=13"></script><script>
-(()=>{
- const stage=document.querySelector('.artstage')
- const original='../assets/js/models/work-13.js'
- let started=false,observer
- let path=tgsModel
- function start(){
-  if(started)return
-  started=true
-  observer?.disconnect()
-  const asset=document.createElement('script')
-  asset.src=path
-  asset.onerror=()=>{
-   started=false
-   if(path!==original){path=original;start()}
-  }
-  document.head.append(asset)
- }
- const link=document.querySelector('.to-model')
- // Fetch and initialise the model behind the opening photographs on touch devices.
- if(tgsFastMedia)start()
- else if(link&&'IntersectionObserver' in window){
-  observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.intersectionRatio>=.01))start()
-  },{threshold:0.01})
-  observer.observe(stage)
-  link.addEventListener('pointerenter',start)
-  link.addEventListener('focus',start)
-  link.addEventListener('pointerdown',start)
-  link.addEventListener('click',start)
- }else start()
- stage.addEventListener('pointerdown',start)
-})();
-</script></html>
+<script src="../assets/js/work-opening.js?v=15"></script></html>

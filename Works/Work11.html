@@ -4,16 +4,20 @@ const tgsPhotoMedia=matchMedia('(max-width: 1024px), (any-pointer: coarse), (hov
 const tgsFastMedia=navigator.maxTouchPoints>0 || tgsPhotoMedia.matches;
 const tgsTablet=(navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches)
  && Math.min(screen.width,screen.height)>=600;
-const tgsModel='../assets/js/models/work-11.js';
-if(tgsFastMedia){
- const cover=document.createElement('link');
- cover.rel='preload';cover.as='image';cover.type='image/webp';cover.fetchPriority='high';
- cover.href='../assets/fast/11-1.webp';
- document.head.append(cover);
- const modelHint=document.createElement('link');
- modelHint.rel='preload';modelHint.as='script';modelHint.fetchPriority=tgsTablet?'auto':'low';
- modelHint.href=tgsModel;
- document.head.append(modelHint);
+const tgsOriginal='../assets/js/models/work-11.js';
+const tgsModel=tgsOriginal;
+const tgsTextures=[];
+const coverHint=document.createElement('link');
+coverHint.rel='preload';coverHint.as='image';coverHint.fetchPriority='high';
+coverHint.href=tgsFastMedia?'../assets/fast/11-1.webp':'../assets/foto/11/1.jpg';
+document.head.append(coverHint);
+const modelHint=document.createElement('link');
+modelHint.rel='preload';modelHint.as='script';modelHint.href=tgsModel;
+document.head.append(modelHint);
+for(const href of tgsTextures){
+ const link=document.createElement('link');
+ link.rel='preload';link.as='image';link.href=href;
+ document.head.append(link);
 }
 </script>
 <title>What I want to be . . . when I grow up (2017) — Aldo De Carlo</title>
@@ -207,6 +211,26 @@ section.opening .plates,section.opening .plates img{filter:none;box-shadow:none;
 <div class="sequence"><button class="dot" aria-label="Photograph 1"></button><button class="dot" aria-label="Photograph 2"></button></div>
 
 <a class="to-model" href="#model">View in 3D <span aria-hidden="true">↓</span></a></section><section class="hero" id="model"><div class="intro"><h1 class="grow-title">What I want to be . . .<br>when I grow up</h1><p class="meta">2017 &nbsp; / &nbsp; 60 × 100 cm</p><a class="down" href="#work"><span>↓</span> About the work</a></div><div class="artstage"><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/11-1.webp"><img class="still" src="../assets/foto/11/1.jpg" alt="What I want to be . . . when I grow up, three glossy white objects on a matte white panel"></picture><canvas id="work3d" tabindex="0" aria-label="What I want to be . . . when I grow up. Drag or use arrow keys to rotate. Home to reset."></canvas><div class="actions"><span>↔ &nbsp; Drag to rotate</span><div><button id="focus11" aria-pressed="false">Detail</button><button id="straight">Reset</button><a id="viewAR" rel="ar" href="../assets/works/11/GrowUp-160.usdz#allowsContentScaling=0" aria-label="View in AR · Centre 160 cm above the floor"><img src="../assets/works/1/ar.svg" width="25" height="25" alt=""></a></div></div></div></section>
+<script>
+// The stage now exists, so initialisation does not depend on scrolling.
+(()=>{
+ const stage=document.querySelector('.artstage');
+ let started=false;
+ function start(path){
+  if(started)return;
+  started=true;
+  const asset=document.createElement('script');
+  asset.src=path;
+  asset.onerror=()=>{
+   started=false;
+   if(path!==tgsOriginal)start(tgsOriginal);
+  };
+  document.head.append(asset);
+ }
+ start(tgsModel);
+ stage.addEventListener('pointerdown',()=>start(tgsOriginal));
+})();
+</script>
 <section class="statement" id="work"><div class="essay"><h2>About the work</h2><div class="tgs-language" role="group" aria-label="Description language"><button type="button" lang="en" aria-pressed="true" aria-controls="description">English</button><button type="button" lang="it" aria-pressed="false" aria-controls="description">Italiano</button></div><div class="tgs-copy" id="description" aria-live="polite" aria-atomic="true"><div lang="en" aria-hidden="false"><p>A pencil, a chef’s pair of tongs, and a conductor’s baton…</p><p>What do I want to be when I grow up? There is something almost imperceptible, as if a fil rouge connected these three objects, these three professions.</p><p>I have never been good at focusing on just one thing. I get bored easily and I am always searching for something new. I am curious a multipotentialite, to quote Emilie Wapnick. I am not good at specializing in a single discipline, because my dream is to conduct—but to conduct what? That, I still do not know.</p><p>What I do know is that this is a demanding desire. Unlike many professions, where learning a few basic concepts is enough, I am constantly seeking new things to learn, new ideas to reflect on. It is an endless and sometimes exhausting pursuit.</p><p>The only way to conduct is to know, to be able to do. This will not make you the best—on the contrary, you will always need to rely on collaborators who are better than you at what they do. But in order to lead what you do not yet know, you must be able to speak their language.</p><p>At times, pursuing this goal is so difficult that I wonder why I cannot simply excel at one thing. It would be much easier. Yet I know it is not my nature. I know I would not be myself—and I would not be happy.</p></div><div lang="it" aria-hidden="true" inert><p>Una matita, una pinza da chef e una bacchetta da direttore d’orchestra...? Che cosa voglio fare da grande? C’è qualcosa di impercettibile, quasi come se ci fosse u fil rouge ad unire questi tre oggetti, queste tre professioni. Non sono mai stato bravo a concentrarmi su una cosa soltanto. Mi annoio subito e cerco sempre qualcosa di nuovo. Sono un curioso, un “ multipotential “ per citare Emilie Wapnick. Non sono bravo a specializzarmi in una singola cosa, perché il mio sogno è quello di dirigere, ma cosa? Questo ancora non lo so. So, però, che è un desiderio impegnativo perché, a differenza di molte professioni, nelle quali devi imparare giusto qualche concetto basilare, io ricerco, costantemente, nuove cose da imparare, nuove cose su cui ragionare, è una ricerca infinita e a volte estenuante. L’unico modo di dirigere è conoscere, saper fare. Questo non ti farà essere il migliore, infatti dovrai sempre affidarti a collaboratori più bravi di te, in quello che fanno, ma per poter dirigere quello che ancora non conosci, devi parlare la loro lingua. A volte, è così difficile perseguire questo obiettivo, che mi domando perché non poter eccellere solo in una cosa. Sarebbe molto più facile, eppure so che non è la mia natura, so che non sarei me stesso e non sarei felice.</p></div></div><script src="../assets/js/work-language.js"></script><a class="enquire" href="mailto:aldodecarlo@gmail.com?subject=Enquiry%20%E2%80%94%20What%20I%20want%20to%20be%20.%20.%20.%20when%20I%20grow%20up">Enquire about this work <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><button class="work-share" type="button" hidden data-url="https://thegallerystudio.art/Works/Work11.html">Share</button></div></section>
 
 <div class="end"><a href="../gallery.html">← All works</a><a href="#model">Back to 3D ↑</a></div></main><script>
@@ -215,33 +239,4 @@ if(tgsFastMedia && !tgsPhotoMedia.matches){
 }
 </script>
 <footer id="contact"><div class="identity"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a></div><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
-<script src="../assets/js/work-opening.js?v=13"></script><script>
-(()=>{
- const stage=document.querySelector('.artstage')
- const path=tgsModel
- let started=false,observer
- function start(){
-  if(started)return
-  started=true
-  observer?.disconnect()
-  const asset=document.createElement('script')
-  asset.src=path
-  asset.onerror=()=>{started=false}
-  document.head.append(asset)
- }
- const link=document.querySelector('.to-model')
- // Fetch and initialise the model behind the opening photographs on touch devices.
- if(tgsFastMedia)start()
- else if(link&&'IntersectionObserver' in window){
-  observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.intersectionRatio>=.01))start()
-  },{threshold:0.01})
-  observer.observe(stage)
-  link.addEventListener('pointerenter',start)
-  link.addEventListener('focus',start)
-  link.addEventListener('pointerdown',start)
-  link.addEventListener('click',start)
- }else start()
- stage.addEventListener('pointerdown',start)
-})();
-</script></html>
+<script src="../assets/js/work-opening.js?v=15"></script></html>

@@ -1,4 +1,8 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><script defer src="assets/js/analytics.js?v=12"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Aldo De Carlo — Artist’s Statement | the gallery studio</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><script defer src="assets/js/analytics.js?v=12"></script><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preload" as="script" href="assets/js/models/about-portrait.js?v=15" fetchpriority="high">
+<script defer src="assets/js/models/about-portrait.js?v=15"></script>
+<link rel="preload" as="image" href="assets/fast/texture/2-dc8f4333a586.jpg" fetchpriority="low">
+<script defer src="assets/js/models/about-ubermensch.js?v=15"></script>
+<title>Aldo De Carlo — Artist’s Statement | the gallery studio</title>
 <link rel="icon" type="image/png" sizes="256x256" href="assets/images/favicon.png?v=tgs1">
 <link rel="icon" type="image/svg+xml" sizes="any" href="assets/images/favicon.svg?v=tgs1">
 <link rel="canonical" href="https://thegallerystudio.art/About.html">
@@ -163,30 +167,5 @@ header{height:var(--mast)}
 <p>Non sempre ho una risposta alle domande che mi pongo. A volte, realizzare un’opera è semplicemente il mio modo di continuare a cercarla.</p></div></div><script src="assets/js/work-language.js"></script></div></section>
 <section class="end"><p><em>the gallery | studio</em> is where I gather the traces of this ongoing search.</p><a href="gallery.html">Explore all works <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a></section></main>
 <footer id="contact"><div class="identity"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a></div><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
-<script defer src="assets/js/models/about-portrait.js"></script>
-<script>
-(()=>{
- const stage=document.querySelector('.artstage');
- let started=false;
- function start(){
-  if(started)return;
-  started=true;
-  const script=document.createElement('script');
-  script.src='assets/js/models/about-ubermensch.js';
-  script.onerror=()=>{started=false};
-  document.head.append(script);
- }
- if('IntersectionObserver' in window){
-  const observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.intersectionRatio>0)){
-    observer.disconnect();start();
-   }
-  },{threshold:[0,.01]});
-  observer.observe(stage);
- }else start();
- const down=document.querySelector('.down');
- for(const event of ['pointerenter','focus','click'])down.addEventListener(event,start);
- stage.addEventListener('focusin',start);
- window.addEventListener('scroll',()=>{if(scrollY>0)start()},{passive:true});
-})();
-</script></html>
+
+</html>

@@ -4,16 +4,23 @@ const tgsPhotoMedia=matchMedia('(max-width: 1024px), (any-pointer: coarse), (hov
 const tgsFastMedia=navigator.maxTouchPoints>0 || tgsPhotoMedia.matches;
 const tgsTablet=(navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches)
  && Math.min(screen.width,screen.height)>=600;
-const tgsModel=tgsTablet?'../assets/js/models/tablet-7.js':'../assets/js/models/work-7.js';
-if(tgsFastMedia){
- const cover=document.createElement('link');
- cover.rel='preload';cover.as='image';cover.type='image/webp';cover.fetchPriority='high';
- cover.href='../assets/fast/7-1.webp';
- document.head.append(cover);
- const modelHint=document.createElement('link');
- modelHint.rel='preload';modelHint.as='script';modelHint.fetchPriority=tgsTablet?'auto':'low';
- modelHint.href=tgsModel;
- document.head.append(modelHint);
+const tgsOriginal='../assets/js/models/work-7.js';
+// Keep the tested phone bundle. Desktop and tablet load their own textures in parallel.
+const tgsPhone=navigator.maxTouchPoints>0 && !tgsTablet;
+const tgsModel=tgsPhone?tgsOriginal:'../assets/js/models/tablet-7.js?v=15';
+const tgsTextures=tgsPhone?[]:tgsTablet?["../assets/fast/texture/7-237ce5dbafd5.jpg", "../assets/fast/texture/7-f72990069c1c.jpg", "../assets/fast/texture/7-d6dc28e0d27e.jpg", "../assets/fast/texture/7-059f4e869a89.jpg", "../assets/fast/texture/7-a7a64e1f4eb0.jpg"]:
+ ["../assets/fast/texture/7-886e1c416211.jpg", "../assets/fast/texture/7-7315e6dc914e.jpg", "../assets/fast/texture/7-1951a3a0dc80.jpg", "../assets/fast/texture/7-78d40caca426.jpg", "../assets/fast/texture/7-7679a438426e.jpg"];
+const coverHint=document.createElement('link');
+coverHint.rel='preload';coverHint.as='image';coverHint.fetchPriority='high';
+coverHint.href=tgsFastMedia?'../assets/fast/7-1.webp':'../assets/foto/7/1.jpg';
+document.head.append(coverHint);
+const modelHint=document.createElement('link');
+modelHint.rel='preload';modelHint.as='script';modelHint.href=tgsModel;
+document.head.append(modelHint);
+for(const href of tgsTextures){
+ const link=document.createElement('link');
+ link.rel='preload';link.as='image';link.href=href;
+ document.head.append(link);
 }
 </script>
 <title>Man does not change (2010) — Aldo De Carlo</title>
@@ -214,6 +221,26 @@ section.opening .plates,section.opening .plates img{filter:none;box-shadow:none;
 <div class="sequence"><button class="dot" aria-label="Photograph 1"></button><button class="dot" aria-label="Photograph 2"></button></div>
 
 <a class="to-model" href="#model">View in 3D <span aria-hidden="true">↓</span></a></section><section class="hero" id="model"><div class="intro"><h1>Man does not change</h1><p class="meta">2010 &nbsp; / &nbsp; 75 × 90 cm</p><a class="down" href="#work"><span>↓</span> About the work</a></div><div class="artstage"><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/7-1.webp"><img class="still" src="../assets/foto/7/1.jpg" alt="Man does not change, blue panel with red and white bands and a rotating medallion"></picture><canvas id="work3d" tabindex="0" aria-label="Man does not change. Drag or use arrow keys to rotate. Enter to flip the medallion. Home to reset."></canvas><div class="actions"><span>↔ &nbsp; Drag to rotate</span><button id="flip">Flip medallion</button><button id="reset">Reset</button><a id="viewAR" rel="ar" href="../assets/works/7/ManDoesNotChange-160.usdz#allowsContentScaling=0" aria-label="View in AR · Centre 160 cm above the floor"><img src="../assets/works/1/ar.svg" width="25" height="25" alt=""></a></div></div></section>
+<script>
+// The stage now exists, so initialisation does not depend on scrolling.
+(()=>{
+ const stage=document.querySelector('.artstage');
+ let started=false;
+ function start(path){
+  if(started)return;
+  started=true;
+  const asset=document.createElement('script');
+  asset.src=path;
+  asset.onerror=()=>{
+   started=false;
+   if(path!==tgsOriginal)start(tgsOriginal);
+  };
+  document.head.append(asset);
+ }
+ start(tgsModel);
+ stage.addEventListener('pointerdown',()=>start(tgsOriginal));
+})();
+</script>
 <section class="statement" id="work"><div class="essay"><h2>About the work</h2><div class="tgs-language" role="group" aria-label="Description language"><button type="button" lang="en" aria-pressed="true" aria-controls="description">English</button><button type="button" lang="it" aria-pressed="false" aria-controls="description">Italiano</button></div><div class="tgs-copy" id="description" aria-live="polite" aria-atomic="true"><div lang="en" aria-hidden="false"><p>“People don’t change. And if they do, they change in order to stay the same.”</p><p>Whatever happens to you, wherever you are, your deepest self never changes. You can try as hard as you like, with the help of those who love you, but in the end the effort is wasted. Any change is only on the surface.</p><p>Sometimes you convince yourself that change is happening, or hope it will happen for someone you love. What you see is a response to circumstances, a way of protecting ourselves. We change to remain ourselves, to preserve what is most intimate in us. Trying to force that change can only lead to disappointment.</p><p>Let’s learn to accept ourselves as we are and let others be themselves. If we realise we’ve stopped being ourselves, or that we’ve seen someone only as we wanted them to be, let’s pause, take a breath and go no further.</p></div><div lang="it" aria-hidden="true" inert><p>“..gli uomini non cambiano, ma se cambiano, cambiano per non cambiare”. Qualunque cosa ti accada, in qualsiasi luogo, il tuo io, più profondo, non cambia e non lo farà mai. Ci puoi provare, ti puoi impegnare, con l’aiuto di chi ti sta accanto e ti vuole bene, ma alla fine saranno solo energie perse, poiché gli sforzi non porteranno ad alcun cambiamento, se non apparente.</p><p>A volte, puoi illuderti che questo cambiamento avvenga, o semplicemene lo speri per una persona cara, ma non è così, sono solo circostante, meccanismi di difesa. Cambiamo per restare noi stessi, per preservare il nostro io più intimo. E’ inutile provarci, si rischia di rimanere delusi.</p><p>Impariamo ad accettarci così come siamo e ad accettare gli altri nella loro spontaneità . Se, ad un certo punto, ci accorgessimo di non essere noi stessi o di aver visto una persona solo per come volevamo che fosse, allora fermiamoci un attimo, prendiamo fiato e non andiamo oltre.</p></div></div><script src="../assets/js/work-language.js"></script><a class="enquire" href="mailto:aldodecarlo@gmail.com?subject=Enquiry%20%E2%80%94%20Man%20does%20not%20change">Enquire about this work <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><button class="work-share" type="button" hidden data-url="https://thegallerystudio.art/Works/Work7.html">Share</button></div></section>
 
 <div class="end"><a href="../gallery.html">← All works</a><a href="#model">Back to 3D ↑</a></div></main><script>
@@ -222,37 +249,4 @@ if(tgsFastMedia && !tgsPhotoMedia.matches){
 }
 </script>
 <footer id="contact"><div class="identity"><span class="logo">the gallery <b>|</b> studio</span><a href="mailto:aldodecarlo@gmail.com">hello@thegallerystudio.art</a></div><a href="https://www.instagram.com/thegallery__studio/">Instagram <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a><a href="#top">Back to top ↑</a></footer>
-<script src="../assets/js/work-opening.js?v=13"></script><script>
-(()=>{
- const stage=document.querySelector('.artstage')
- const original='../assets/js/models/work-7.js'
- let started=false,observer
- let path=tgsModel
- function start(){
-  if(started)return
-  started=true
-  observer?.disconnect()
-  const asset=document.createElement('script')
-  asset.src=path
-  asset.onerror=()=>{
-   started=false
-   if(path!==original){path=original;start()}
-  }
-  document.head.append(asset)
- }
- const link=document.querySelector('.to-model')
- // Fetch and initialise the model behind the opening photographs on touch devices.
- if(tgsFastMedia)start()
- else if(link&&'IntersectionObserver' in window){
-  observer=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.intersectionRatio>=.01))start()
-  },{threshold:0.01})
-  observer.observe(stage)
-  link.addEventListener('pointerenter',start)
-  link.addEventListener('focus',start)
-  link.addEventListener('pointerdown',start)
-  link.addEventListener('click',start)
- }else start()
- stage.addEventListener('pointerdown',start)
-})();
-</script></html>
+<script src="../assets/js/work-opening.js?v=15"></script></html>

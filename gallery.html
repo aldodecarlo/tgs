@@ -15,7 +15,7 @@ const tgsSmallPreview=()=>navigator.maxTouchPoints>0 || matchMedia('(max-width:1
  for(const name of initial){
   const link=document.createElement('link');
   link.rel='preload';link.as='image';link.fetchPriority=initial.indexOf(name)<columns?'high':'auto';
-  link.href=name==='preview-13'&&!tgsSmallPreview()?'assets/foto/13/1.jpg':'assets/fast/'+name+'.webp';
+  link.href='assets/fast/'+name+'.webp';
   document.head.append(link);
  }
 })();
@@ -378,8 +378,9 @@ figure img{object-fit:contain}
 .piece{overflow:hidden;isolation:isolate}
 .piece .caption{color:#191815;background:rgba(244,75,150,.9);z-index:1}
 .piece .caption time{color:inherit;font-size:calc(2em / 3)}
-.piece .lens{position:absolute;inset:0;pointer-events:none;background-position:center;background-size:cover;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .22s ease-out;z-index:2}
-.piece:hover .lens{clip-path:circle(var(--radius,0px) at var(--x,50%) var(--y,50%))}
+.piece .lens{position:absolute;inset:0;pointer-events:none;background-position:center;background-size:cover;opacity:0;transition:opacity .12s ease-out;z-index:2}
+.piece:hover .lens.visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.piece .lens{transition:none}}
 .piece:hover .caption{padding-right:22px}
 }
 .archive{margin:0}
@@ -478,7 +479,7 @@ function loadGrid(){
  pieces.forEach((piece,i)=>{
   const img=piece.querySelector('img');
   if(!img.dataset.src)return;
-  if(upcoming && tgsSmallPreview() && i>=columns*2)upcoming.observe(piece);
+  if(upcoming && i>=columns*2)upcoming.observe(piece);
   else loadCover(img,i<columns?'high':i<columns*2?'auto':'low');
  });
 }
@@ -513,10 +514,14 @@ function packGallery(){
  });
  grid.style.height=Math.max(...next)-spacing+'px';
 }
-const galleryObserver=new ResizeObserver(packGallery);
+let packing=0;
+function schedulePack(){
+ if(!packing)packing=requestAnimationFrame(()=>{packing=0;packGallery()});
+}
+const galleryObserver=new ResizeObserver(schedulePack);
 galleryObserver.observe(grid);
 pieces.forEach(piece=>galleryObserver.observe(piece));
-window.addEventListener('resize',packGallery);
+window.addEventListener('resize',schedulePack);
 
 
 const rows=[...document.querySelectorAll('.row')],preview=document.querySelector('#open'),pic=preview.querySelector('img');
@@ -527,8 +532,11 @@ function extendWall(){
  const w=pic.naturalWidth,h=pic.naturalHeight;
  const box=pic.getBoundingClientRect();
  if(!w||!h||!box.width||!box.height||!pic.complete)return;
- const W=wall.width=Math.ceil(box.width),H=wall.height=Math.ceil(box.height);
+ const W=Math.ceil(box.width),H=Math.ceil(box.height);
+ if(wall.width!==W)wall.width=W;
+ if(wall.height!==H)wall.height=H;
  const ctx=wall.getContext('2d');
+ ctx.clearRect(0,0,W,H);
  const scale=Math.min(W/w,H/h);
  const x=(W-w*scale)/2,y=(H-h*scale)/2;
  // Build a soft continuation of each wall edge, excluding the outermost pixels.
@@ -573,11 +581,9 @@ new ResizeObserver(extendWall).observe(pic);
 // Keep decoded Index previews available even when a different row is selected.
 const previews=new Map();
 function previewURL(row){
- if(!tgsSmallPreview())return row.dataset.photo;
  return row.dataset.photo.replace(/foto\/(\d+)\/1.jpg$/, 'fast/preview-$1.webp');
 }
 function warmIndex(){
- if(!tgsSmallPreview())return;
  for(const row of rows){
   if(previews.has(row))continue;
   const image=new Image();
@@ -589,21 +595,35 @@ function warmIndex(){
 }
 // Reuse the same cover URL on navigation, without downloading all 13 works.
 function primeWork(link){
- if(!tgsSmallPreview() || !link || link.dataset.primed)return;
+ if(!link || link.dataset.primed)return;
  const number=link.href.match(/Work(\d+)\.html$/)?.[1];
  if(!number)return;
  const image=new Image();
  image.fetchPriority='high';
- image.src='assets/fast/'+number+'-1.webp';
+ image.src=tgsSmallPreview()?'assets/fast/'+number+'-1.webp':'assets/foto/'+number+'/1.jpg';
  link.dataset.primed='1';
 }
 grid.addEventListener('pointerdown',e=>primeWork(e.target.closest('a.piece')),{passive:true});
+let selectedRow,detailTimer;
 function select(row){
+ if(row===selectedRow)return;
+ selectedRow=row;
+ clearTimeout(detailTimer);
  rows.forEach(r=>r.classList.toggle('active',r===row));
  const title=row.querySelector('span').textContent;
  if(row.hasAttribute('href')) preview.href=row.href;else preview.removeAttribute('href');
  const url=previewURL(row);
  if(pic.getAttribute('src')!==url)pic.src=url;
+ // A fast sweep through the list should only need the small previews.
+ if(!tgsSmallPreview()){
+  detailTimer=setTimeout(async()=>{
+   if(room.hidden || selectedRow!==row)return;
+   const full=new Image();
+   full.src=row.dataset.photo;
+   try{await full.decode()}catch{return}
+   if(!room.hidden && selectedRow===row)pic.src=full.src;
+  },160);
+ }
  pic.classList.toggle('flat',!row.dataset.photo.endsWith('/1.jpg'));pic.alt=title;
  preview.querySelector('span').textContent=row.hasAttribute('href')?'':'Private collection';
  preview.querySelector('small').textContent=String(rows.indexOf(row)+1).padStart(2,'0')+' / 13';
@@ -618,37 +638,74 @@ for(const row of rows){
 
 
 const details=["assets/foto/13/2.jpg","assets/foto/12/2.jpg","assets/foto/11/2.jpg","assets/foto/10/2.jpg","assets/foto/9/2.jpg","assets/foto/8/2.jpg","assets/foto/7/2.jpg","assets/foto/6/3.jpg","assets/foto/5/2.jpg","assets/foto/4/2.jpg","assets/foto/3/2.jpg","assets/foto/2/2.jpg","assets/foto/1/2.jpg"];
+// Decode only nearby details on devices with a precise pointer.
+const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
+const pendingLenses=new Map();
+const nearLens='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(!entry.isIntersecting || !finePointer.matches || navigator.connection?.saveData)continue;
+  nearLens.unobserve(entry.target);
+  pendingLenses.get(entry.target)('low');
+ }
+}):null;
 pieces.forEach((piece,i)=>{
  if(!piece.hasAttribute('href'))return;
  const lens=document.createElement('span');lens.className='lens';piece.append(lens);
  const title=piece.querySelector('.caption span');
- let pointer=null;
+ const detail=details[i].replace(/foto\/(\d+)\/(\d+)\.jpg$/, 'fast/$1-$2.webp?v=10');
+ let pointer=null,frame=0,bounds=null,image=null,loaded=false;
+ function prepare(priority){
+  if(image){if(priority==='high')image.fetchPriority=priority;return}
+  image=new Image();
+  image.fetchPriority=priority;
+  image.decoding='async';
+  image.onload=()=>{
+   lens.style.backgroundImage='url("'+image.src+'")';
+   loaded=true;
+   schedule();
+  };
+  image.onerror=()=>{
+   if(image.getAttribute('src')===detail)image.src=details[i];
+   else image=null;
+  };
+  image.src=detail;
+ }
+ pendingLenses.set(piece,prepare);
+ if(nearLens && !navigator.maxTouchPoints)nearLens.observe(piece);
  function placeLens(){
-  if(!pointer)return;
-  const r=piece.getBoundingClientRect();
-  const side=Math.min(r.width,r.height);
-  const gap=Math.min(5,side*.02);
-  const bottom=Math.min(r.height,Math.max(side*.25,title.offsetTop-6));
-  const radius=Math.min(side*.275,bottom/2-gap);
-  const inset=radius+gap;
+  frame=0;
+  if(!pointer || !loaded)return;
+  if(!bounds){
+   const r=piece.getBoundingClientRect();
+   const side=Math.min(r.width,r.height);
+   const gap=Math.min(5,side*.02);
+   const bottom=Math.min(r.height,Math.max(side*.25,title.offsetTop-6));
+   const radius=Math.min(side*.275,bottom/2-gap);
+   bounds={r,bottom,radius,inset:radius+gap};
+  }
+  const {r,bottom,radius,inset}=bounds;
   const clamp=(v,size)=>Math.max(inset,Math.min(v,size-inset));
-  lens.style.setProperty('--radius',radius+'px');
-  lens.style.setProperty('--x',clamp(pointer.x-r.left,r.width)+'px');
-  lens.style.setProperty('--y',clamp(pointer.y-r.top,bottom)+'px');
+  const x=clamp(pointer.x-r.left,r.width),y=clamp(pointer.y-r.top,bottom);
+  lens.style.clipPath='circle('+radius+'px at '+x+'px '+y+'px)';
+  lens.classList.add('visible');
  }
+ function schedule(){if(pointer && !frame)frame=requestAnimationFrame(placeLens)}
  function follow(ev){
+  if(ev.pointerType==='touch' || !finePointer.matches)return;
   pointer={x:ev.clientX,y:ev.clientY};
-  placeLens();
+  schedule();
  }
+ function invalidate(){bounds=null;schedule()}
+ function leave(){pointer=null;bounds=null;lens.classList.remove('visible');window.removeEventListener('scroll',invalidate)}
  piece.addEventListener('pointerenter',ev=>{
-  if(ev.pointerType==='touch')return;
-  const detail=navigator.maxTouchPoints>0 ? details[i].replace(/foto\/(\d+)\/(\d+)\.jpg$/, 'fast/$1-$2.webp') : details[i];
-  lens.style.backgroundImage='url("'+detail+'")';
-  follow(ev);
+  if(ev.pointerType==='touch'||!finePointer.matches)return;
+  prepare('high');bounds=null;follow(ev);
+  window.addEventListener('scroll',invalidate,{passive:true});
  });
  piece.addEventListener('pointermove',follow);
- piece.addEventListener('pointerleave',()=>{pointer=null});
- new ResizeObserver(placeLens).observe(piece);
+ piece.addEventListener('pointerleave',leave);
+ piece.addEventListener('pointercancel',leave);
+ new ResizeObserver(invalidate).observe(piece);
 });
 const room=document.querySelector('.room');
 const compactWorks=matchMedia('(max-width:539px),(any-pointer:coarse) and (max-height:469px)');
@@ -657,6 +714,7 @@ function displayView(){
  document.querySelector('header nav a[aria-current]').setAttribute('href',compactWorks.matches?'#index':'#grid');
  grid.hidden=index;room.hidden=!index;
  if(!index){
+  selectedRow=null;clearTimeout(detailTimer);
   packGallery();
   loadGrid();
 
