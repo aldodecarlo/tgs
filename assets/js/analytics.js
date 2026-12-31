@@ -100,8 +100,7 @@
       const available=typeof cmp.renew==='function' && footer.contains(privacyButton);
       renew.disabled=!available;
       // Keep the floating control as a fallback if the footer cannot reopen consent.
-      document.documentElement.classList.toggle('tgs-footer-consent',
-        available && (navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches));
+      document.documentElement.classList.toggle('tgs-footer-consent',available);
       const explicit=cmp.hasResponse===true && cmp.consent.method==='explicit';
       const statistics=explicit && cmp.consent.statistics===true;
       const state=String(statistics);

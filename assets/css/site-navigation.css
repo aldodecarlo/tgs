@@ -27,7 +27,13 @@ header#top nav [aria-current],:is(header#top,footer#contact) a:not(.logo):hover{
  header#top{flex-direction:column;align-items:flex-start;justify-content:center;gap:0}
  header#top nav{width:100%;justify-content:space-between;font-size:14px}
  :is(header#top,footer#contact) .logo{font-size:16px}
- footer#contact a[href^="mailto:"]{width:100%}
+ footer#contact{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:0 8px;justify-items:start}
+ footer#contact .logo{grid-column:1/-1}
+ footer#contact a[href^="mailto:"]{min-width:0;white-space:normal;overflow-wrap:anywhere}
+ footer#contact a[href*="instagram.com"],footer#contact button{grid-column:2;justify-self:end}
+}
+@media(max-width:340px){
+ footer#contact{font-size:12px}
 }
 @media(orientation:landscape) and (max-height:540px) and (min-width:541px){
  :root{--tgs-mast:52px}

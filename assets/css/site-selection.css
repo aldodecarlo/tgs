@@ -136,7 +136,7 @@ picture.tgs-photo { display:contents }
   background-color:var(--tgs-fuchsia) !important;
 }
 
-/* Remove only the launcher on touch devices. Keep the consent dialog available. */
+/* Hide the launcher when the footer can reopen consent. Keep the consent dialog available. */
 html.tgs-footer-consent #CookiebotWidget:not(.CookiebotWidget-open) {
   display:none !important;
 }
