@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=12"></script>
+		<meta charset="utf-8"><script defer src="assets/js/analytics.js?v=17"></script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
 
@@ -102,7 +102,7 @@ svg{overflow:hidden;vertical-align:middle}
  .home-name{font-size:min(8vw,max(20px,2.5vw),10vh)}
 }
 </style>
-<link rel="stylesheet" href="assets/css/site-navigation.css?v=13">
+<link rel="stylesheet" href="assets/css/site-navigation.css?v=17">
 <style>
 @media(max-width:540px){
  .home-screen header#top{
@@ -123,13 +123,20 @@ svg{overflow:hidden;vertical-align:middle}
 		<header id="top"><a class="logo" href="gallery.html">the gallery <b>|</b> studio</a><nav><a href="gallery.html">Works</a><a href="About.html">About</a><a href="store.html">Shop</a></nav></header>
 
 <main class="home-intro">
-  <h1 class="home-name" aria-label="the gallery | studio"><span aria-hidden="true">the gallery | studio</span></h1>
+  <h1 class="home-name" aria-label="the gallery | studio"><span aria-hidden="true">the gallery <span class="separator">|</span> studio</span></h1>
 </main>
 <script>
 (()=>{
   const heading=document.querySelector('.home-name');
   const line=heading.querySelector('span');
   const name=line.textContent;
+  const separator=line.querySelector('.separator');
+  const split=name.indexOf('|');
+  function render(count){
+    line.firstChild.data=name.slice(0,Math.min(count,split));
+    separator.textContent=count>split?'|':'';
+    line.lastChild.data=name.slice(split+1,count);
+  }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const step=150, blink=520, duration=name.length*step+4*blink;
   let timer;
@@ -138,7 +145,7 @@ svg{overflow:hidden;vertical-align:middle}
     clearTimeout(timer);
     if(reduced.matches){
       heading.classList.remove('typing','blink-off');
-      line.textContent=name;
+      render(name.length);
       return;
     }
     if(document.hidden)return;
@@ -150,7 +157,7 @@ svg{overflow:hidden;vertical-align:middle}
       const hold=time-name.length*step;
       const phase=Math.floor(hold/blink);
       const next=hold<0 ? (count+1)*step : name.length*step+(phase+1)*blink;
-      if(line.textContent!==name.slice(0,count))line.textContent=name.slice(0,count);
+      if(line.textContent!==name.slice(0,count))render(count);
       heading.classList.toggle('blink-off',hold>=0 && phase%2===1);
       timer=setTimeout(draw,Math.ceil(next-time));
     }

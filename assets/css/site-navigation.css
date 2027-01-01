@@ -17,6 +17,8 @@ footer#contact .logo{margin-right:auto;width:auto}
 :is(header#top,footer#contact) .logo{font-size:clamp(18px,1.53vw,28px);font-weight:600;letter-spacing:-.054em;white-space:nowrap}
 header#top a.logo{display:block;line-height:44px}
 :is(header#top,footer#contact) .logo b{font-weight:400}
+.tgs-signature{white-space:nowrap}
+:is(header#top,footer#contact) .logo b,.home-name .separator,.tgs-signature .separator{color:var(--tgs-fuchsia,#f44b96)}
 header#top nav [aria-current],:is(header#top,footer#contact) a:not(.logo):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 @media(max-width:1100px),(max-height:680px){:root{--tgs-mast:72px}}
 @media(max-width:800px){

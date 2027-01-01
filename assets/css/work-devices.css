@@ -79,7 +79,7 @@
 }
 
 header#top{mix-blend-mode:normal}
-header#top,header#top a,header#top nav,header#top .logo b{color:#000!important}
+header#top,header#top a,header#top nav{color:#000!important}
 
 #model .actions a#viewAR{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;margin:0;padding:0}
 #model .actions a#viewAR img{display:block;position:static;width:25px;height:25px;filter:invert(var(--dim,0))}

@@ -55,7 +55,7 @@
   privacy.innerHTML = `
     <form method="dialog"><button style="float:right;min-height:44px;font:inherit;cursor:pointer;border:none;background:none;color:inherit">Close ×</button></form>
     <h2 id="privacy-heading" style="font:500 20px/1.4 Poppins,sans-serif;margin:8px 0 24px">Privacy &amp; cookies</h2>
-    <p>the gallery | Studio · Aldo De Carlo<br><a style="text-decoration:underline;color:inherit" href="mailto:hello@thegallerystudio.art">hello@thegallerystudio.art</a></p>
+    <p><span class="tgs-signature">the gallery <span class="separator">|</span> Studio</span> · Aldo De Carlo<br><a style="text-decoration:underline;color:inherit" href="mailto:hello@thegallerystudio.art">hello@thegallerystudio.art</a></p>
     <p>Essential services deliver this website and remember your choices. Cookiebot by Usercentrics manages consent. You can browse the works without optional cookies.</p>
     <p><strong>Statistics</strong> · With your consent, Google Analytics 4 measures visits and interactions with works, navigation, languages and contact links. Analytics cookies are set for up to 180 days. Advertising features are disabled.</p>
     <p>Google may process information outside the EEA. <a style="color:inherit;text-decoration:underline" href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy <svg class="tgs-ne" aria-hidden="true" focusable="false" width="1em" height="1em" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25"><path d="M2.5 13.5 13 3M3.5 3H13v9.5"/></svg></a></p>
