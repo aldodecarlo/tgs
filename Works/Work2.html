@@ -5,11 +5,8 @@ const tgsFastMedia=navigator.maxTouchPoints>0 || tgsPhotoMedia.matches;
 const tgsTablet=(navigator.maxTouchPoints>0 || matchMedia('(any-pointer: coarse)').matches)
  && Math.min(screen.width,screen.height)>=600;
 const tgsOriginal='../assets/js/models/work-2.js';
-// Keep the tested phone bundle. Desktop and tablet load their own textures in parallel.
-const tgsPhone=navigator.maxTouchPoints>0 && !tgsTablet;
-const tgsModel=tgsPhone?tgsOriginal:'../assets/js/models/tablet-2.js?v=15';
-const tgsTextures=tgsPhone?[]:tgsTablet?["../assets/fast/texture/2-f8391b5507a5.jpg"]:
- ["../assets/fast/texture/2-dc8f4333a586.jpg"];
+const tgsModel='../assets/js/models/about-ubermensch.js?v=16';
+const tgsTexture=tgsTablet?'../assets/fast/texture/2-f8391b5507a5.jpg':'../assets/fast/texture/2-dc8f4333a586.jpg';
 const coverHint=document.createElement('link');
 coverHint.rel='preload';coverHint.as='image';coverHint.fetchPriority='high';
 coverHint.href=tgsFastMedia?'../assets/fast/2-1.webp':'../assets/foto/2/1.jpg';
@@ -17,11 +14,9 @@ document.head.append(coverHint);
 const modelHint=document.createElement('link');
 modelHint.rel='preload';modelHint.as='script';modelHint.href=tgsModel;
 document.head.append(modelHint);
-for(const href of tgsTextures){
- const link=document.createElement('link');
- link.rel='preload';link.as='image';link.href=href;
- document.head.append(link);
-}
+const textureHint=document.createElement('link');
+textureHint.rel='preload';textureHint.as='image';textureHint.href=tgsTexture;
+document.head.append(textureHint);
 </script>
 <title>Übermensch (2009) — Aldo De Carlo</title>
 <link rel="icon" type="image/png" sizes="256x256" href="../assets/images/favicon.png?v=tgs1">
@@ -213,7 +208,7 @@ section.opening .plates,section.opening .plates img{filter:none;box-shadow:none;
 <figure class="aside plates" aria-label="Photographs of Übermensch" tabindex="0"><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/2-1.webp"><img draggable="false" fetchpriority="high" src="../assets/foto/2/1.jpg" alt="Übermensch, frontal view"></picture><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/2-2.webp?v=10"><img draggable="false" loading="lazy" fetchpriority="low" src="../assets/foto/2/2.jpg" alt="Cluster of nails casting shadows across the red surface"></picture><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" data-srcset="../assets/fast/2-3.webp?v=10"><img draggable="false" loading="lazy" fetchpriority="low" data-src="../assets/foto/2/3.jpg" style="visibility:hidden" alt="Side view of the nails rising from the red surface"></picture></figure>
 <div class="sequence"><button class="dot" aria-label="Photograph 1"></button><button class="dot" aria-label="Photograph 2"></button><button class="dot" aria-label="Photograph 3"></button></div>
 
-<a class="to-model" href="#model">View in 3D <span aria-hidden="true">↓</span></a></section><section class="hero" id="model"><div class="intro"><h1>Übermensch</h1><p class="meta">2009 &nbsp; / &nbsp; 67 × 100 cm</p><a class="down" href="#work"><span>↓</span> About the work</a></div><div class="artstage"><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/2-1.webp"><img class="still" src="../assets/foto/2/1.jpg" alt="Übermensch, a red surface with projecting nails"></picture><canvas id="work3d" tabindex="0" aria-label="Übermensch. Drag or use arrow keys to rotate. Home to reset."></canvas><div class="actions"><span>↔ &nbsp; Drag to rotate</span><button id="straight">Reset</button><a id="viewAR" rel="ar" href="../assets/works/2/Ubermensch-160.usdz#allowsContentScaling=0" aria-label="View in AR · Centre 160 cm above the floor"><img src="../assets/works/1/ar.svg" width="25" height="25" alt=""></a></div></div></section>
+<a class="to-model" href="#model">View in 3D <span aria-hidden="true">↓</span></a></section><section class="hero" id="model"><div class="intro"><h1>Übermensch</h1><p class="meta">2009 &nbsp; / &nbsp; 67 × 100 cm</p><a class="down" href="#work"><span>↓</span> About the work</a></div><div class="artstage"><picture class="tgs-photo"><source type="image/webp" media="(max-width: 1024px), (any-pointer: coarse), (hover: none)" srcset="../assets/fast/2-1.webp"><img class="still" src="../assets/foto/2/1.jpg" alt="Übermensch, a red surface with projecting nails"></picture><canvas id="work3d" tabindex="0" aria-label="Übermensch. Drag or use arrow keys to rotate. Home to reset."></canvas><div class="actions"><span>↔ &nbsp; Drag to rotate</span><button type="button" id="revealBust" aria-controls="work3d" hidden>Reveal</button><button id="straight">Reset</button><a id="viewAR" rel="ar" href="../assets/works/2/Ubermensch-160.usdz#allowsContentScaling=0" aria-label="View in AR · Centre 160 cm above the floor"><img src="../assets/works/1/ar.svg" width="25" height="25" alt=""></a></div></div></section>
 <script>
 // The stage now exists, so initialisation does not depend on scrolling.
 (()=>{
@@ -224,6 +219,7 @@ section.opening .plates,section.opening .plates img{filter:none;box-shadow:none;
   started=true;
   const asset=document.createElement('script');
   asset.src=path;
+  if(path===tgsModel)asset.dataset.workTexture=tgsTexture;
   asset.onerror=()=>{
    started=false;
    if(path!==tgsOriginal)start(tgsOriginal);

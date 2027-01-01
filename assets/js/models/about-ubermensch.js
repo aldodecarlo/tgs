@@ -1,6 +1,9 @@
 ;(()=>{
 const panel=document.getElementById('work3d'),gl=panel.getContext('webgl2',{alpha:true,antialias:true}),rest=document.getElementById('straight'),frame=panel.parentElement;
 if(!gl)return;
+const workTexture=document.currentScript.dataset.workTexture;
+const threshold=workTexture?.length ? .5 : .45;
+panel.addEventListener('webglcontextlost',()=>frame.classList.remove('ready'));
 const program=gl.createProgram();
 function compile(kind,source){let s=gl.createShader(kind);gl.shaderSource(s,'#version 300 es\n'+source);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));gl.attachShader(program,s)}
 compile(gl.VERTEX_SHADER,`
@@ -127,7 +130,9 @@ const V=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,V);gl.bufferData(gl.ARRA
 for(let j=0;j<3;j++){gl.enableVertexAttribArray(j);gl.vertexAttribPointer(j,j===2?1:3,gl.FLOAT,false,28,j*12)}
 const angle=gl.getUniformLocation(program,'angle'),scale=gl.getUniformLocation(program,'scale'),detail=gl.getUniformLocation(program,'detail');
 let x=-.32,y=.07,X=x,Y=y,z=0,Z=0,grab=null,raf=0,ready=false;
-function draw(){if(!ready)return;const w=panel.width,h=panel.height,k=Math.min(w/94,h/127)*(1+z*4.25);
+function draw(){if(!ready)return;const w=panel.width,h=panel.height,k=workTexture
+ ? Math.min(w/82,h/(111+12*Math.abs(Math.sin(x)*Math.sin(y))))*(1+z*3.65)
+ : Math.min(w/94,h/127)*(1+z*4.25);
 gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform2f(scale,2*k/w,-2*k/h);gl.uniform2f(angle,x,y);gl.uniform1f(detail,z);gl.uniform2f(effect,glow,veil);
 gl.drawArrays(gl.TRIANGLES,0,geo.length/7);gl.enable(gl.BLEND);gl.depthMask(false);gl.drawArrays(gl.TRIANGLES,geo.length/7,shadow.length/7);gl.depthMask(true);gl.disable(gl.BLEND);gl.drawArrays(gl.TRIANGLES,(geo.length+shadow.length)/7,metal.length/7);
 if(glow>0||veil>0){
@@ -139,7 +144,8 @@ if(glow>0||veil>0){
 }
 frame.style.setProperty('--shift',(-x*16+8)+'px')}
 function resizeWork(){const r=Math.min(2,devicePixelRatio);panel.width=panel.clientWidth*r;panel.height=panel.clientHeight*r;gl.viewport(0,0,panel.width,panel.height);draw()}
-const pic=new Image();pic.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pic);gl.generateMipmap(gl.TEXTURE_2D);gl.enable(gl.DEPTH_TEST);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);ready=true;reveal.disabled=false;schedule();resizeWork();frame.classList.add('ready')};pic.src='assets/fast/texture/2-dc8f4333a586.jpg';
+const pic=new Image();pic.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,pic);gl.generateMipmap(gl.TEXTURE_2D);gl.enable(gl.DEPTH_TEST);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);ready=true;reveal.hidden=false;reveal.disabled=false;schedule();resizeWork();frame.classList.add('ready')};pic.onerror=()=>frame.classList.remove('ready');
+pic.src=workTexture || 'assets/fast/texture/2-dc8f4333a586.jpg';
 new ResizeObserver(resizeWork).observe(panel);
 const reveal=document.getElementById('revealBust');
 const effect=gl.getUniformLocation(program,'effect');
@@ -187,8 +193,8 @@ rest.onclick=()=>{
 reveal.onclick=startReveal;
 reveal.disabled=!ready;
 const observer=new IntersectionObserver(([entry])=>{
- visible=entry.isIntersecting&&entry.intersectionRatio>=.45;schedule();
-},{threshold:[0,.45]});
+ visible=entry.isIntersecting&&entry.intersectionRatio>=threshold;schedule();
+},{threshold:[0,threshold]});
 observer.observe(panel);
 document.addEventListener('visibilitychange',schedule);
 panel.onpointerdown=e=>{cancelAuto();panel.setPointerCapture(e.pointerId);grab=[e.clientX,e.clientY,X,Y]};
